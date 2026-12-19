@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>26CSH2 — Bảng tin lớp Công nghệ Sinh học</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f8f5fc',
+                            100: '#f0eaf8',
+                            200: '#e2d6f1',
+                            300: '#cbb5e6',
+                            500: '#8462b3',
+                            600: '#6b4c9a',
+                            700: '#573b80',
+                            800: '#452e66',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #faf9fc;
+            color: #1e293b;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Smooth DNA Border Container */
+        .dna-border-wrapper {
+            background-color: #f0eaf8;
+            overflow: hidden;
+            line-height: 0;
+        }
+        .pill-tab {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .pill-tab.active {
+            background-color: #6b4c9a;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(107, 76, 154, 0.25);
+        }
+        .pill-tab:not(.active) {
+            background-color: #ffffff;
+            color: #475569;
+            border: 1px solid #e2e8f0;
+        }
+        .pill-tab:not(.active):hover {
+            background-color: #f8f5fc;
+            border-color: #cbb5e6;
+            color: #6b4c9a;
+        }
+        /* Toast notification animation */
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .toast-item {
+            animation: slideUpFade 0.25s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- ======================== HEADER SECTION ======================== -->
+    <header class="bg-[#f0eaf8] pt-8 pb-5 px-4 sm:px-6">
+        <div class="max-w-4xl mx-auto">
+            <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+                <div>
+                    <h1 class="text-4xl sm:text-5xl font-extrabold text-[#6b4c9a] tracking-tight leading-none">
+                        26CSH2
+                    </h1>
+                    <p class="text-slate-700 font-medium text-sm sm:text-base mt-2.5">
+                        Bảng tin lớp Công nghệ Sinh học, ĐH Khoa học Tự nhiên
+                    </p>
+                </div>
+
+                <!-- Member Identity Pill (Name / MSSV) -->
+                <div class="flex items-center gap-2 self-start sm:self-auto">
+                    <button id="btn-set-identity" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/90 hover:bg-white border border-purple-200 text-xs sm:text-sm font-semibold text-[#573b80] shadow-sm transition cursor-pointer">
+                        <i class="fa-regular fa-id-card text-[#6b4c9a]"></i>
+                        <span id="member-identity-label">Nhập Tên / MSSV</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ======================== DECORATIVE DNA DOUBLE-HELIX BORDER ======================== -->
+    <div class="dna-border-wrapper w-full border-b border-purple-200/70">
+        <svg class="w-full h-10 sm:h-12" viewBox="0 0 1200 60" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Base pairs (rungs) -->
+            <g stroke-width="4" stroke-linecap="round" opacity="0.85">
+                <line x1="20" y1="16" x2="20" y2="44" stroke="#f9a8d4"/>
+                <line x1="40" y1="12" x2="40" y2="48" stroke="#93c5fd"/>
+                <line x1="60" y1="16" x2="60" y2="44" stroke="#86efac"/>
+                <line x1="80" y1="24" x2="80" y2="36" stroke="#fde047"/>
+
+                <line x1="120" y1="24" x2="120" y2="36" stroke="#fdba74"/>
+                <line x1="140" y1="16" x2="140" y2="44" stroke="#c4b5fd"/>
+                <line x1="160" y1="12" x2="160" y2="48" stroke="#f9a8d4"/>
+                <line x1="180" y1="16" x2="180" y2="44" stroke="#93c5fd"/>
+
+                <line x1="220" y1="16" x2="220" y2="44" stroke="#86efac"/>
+                <line x1="240" y1="12" x2="240" y2="48" stroke="#fde047"/>
+                <line x1="260" y1="16" x2="260" y2="44" stroke="#f9a8d4"/>
+                <line x1="280" y1="24" x2="280" y2="36" stroke="#93c5fd"/>
+
+                <line x1="320" y1="24" x2="320" y2="36" stroke="#c4b5fd"/>
+                <line x1="340" y1="16" x2="340" y2="44" stroke="#86efac"/>
+                <line x1="360" y1="12" x2="360" y2="48" stroke="#fdba74"/>
+                <line x1="380" y1="16" x2="380" y2="44" stroke="#93c5fd"/>
+
+                <line x1="420" y1="16" x2="420" y2="44" stroke="#f9a8d4"/>
+                <line x1="440" y1="12" x2="440" y2="48" stroke="#c4b5fd"/>
+                <line x1="460" y1="16" x2="460" y2="44" stroke="#fde047"/>
+                <line x1="480" y1="24" x2="480" y2="36" stroke="#86efac"/>
+
+                <line x1="520" y1="24" x2="520" y2="36" stroke="#93c5fd"/>
+                <line x1="540" y1="16" x2="540" y2="44" stroke="#f9a8d4"/>
+                <line x1="560" y1="12" x2="560" y2="48" stroke="#86efac"/>
+                <line x1="580" y1="16" x2="580" y2="44" stroke="#fdba74"/>
+
+                <line x1="620" y1="16" x2="620" y2="44" stroke="#c4b5fd"/>
+                <line x1="640" y1="12" x2="640" y2="48" stroke="#93c5fd"/>
+                <line x1="660" y1="16" x2="660" y2="44" stroke="#f9a8d4"/>
+                <line x1="680" y1="24" x2="680" y2="36" stroke="#fde047"/>
+
+                <line x1="720" y1="24" x2="720" y2="36" stroke="#86efac"/>
+                <line x1="740" y1="16" x2="740" y2="44" stroke="#fdba74"/>
+                <line x1="760" y1="12" x2="760" y2="48" stroke="#c4b5fd"/>
+                <line x1="780" y1="16" x2="780" y2="44" stroke="#f9a8d4"/>
+
+                <line x1="820" y1="16" x2="820" y2="44" stroke="#93c5fd"/>
+                <line x1="840" y1="12" x2="840" y2="48" stroke="#86efac"/>
+                <line x1="860" y1="16" x2="860" y2="44" stroke="#fde047"/>
+                <line x1="880" y1="24" x2="880" y2="36" stroke="#f9a8d4"/>
+
+                <line x1="920" y1="24" x2="920" y2="36" stroke="#c4b5fd"/>
+                <line x1="940" y1="16" x2="940" y2="44" stroke="#93c5fd"/>
+                <line x1="960" y1="12" x2="960" y2="48" stroke="#fdba74"/>
+                <line x1="980" y1="16" x2="980" y2="44" stroke="#86efac"/>
+
+                <line x1="1020" y1="16" x2="1020" y2="44" stroke="#f9a8d4"/>
+                <line x1="1040" y1="12" x2="1040" y2="48" stroke="#c4b5fd"/>
+                <line x1="1060" y1="16" x2="1060" y2="44" stroke="#93c5fd"/>
+                <line x1="1080" y1="24" x2="1080" y2="36" stroke="#fde047"/>
+
+                <line x1="1120" y1="24" x2="1120" y2="36" stroke="#86efac"/>
+                <line x1="1140" y1="16" x2="1140" y2="44" stroke="#f9a8d4"/>
+                <line x1="1160" y1="12" x2="1160" y2="48" stroke="#fdba74"/>
+                <line x1="1180" y1="16" x2="1180" y2="44" stroke="#93c5fd"/>
+            </g>
+            <!-- Strand 1 -->
+            <path d="M 0,30 Q 50,0 100,30 T 200,30 T 300,30 T 400,30 T 500,30 T 600,30 T 700,30 T 800,30 T 900,30 T 1000,30 T 1100,30 T 1200,30" fill="none" stroke="#6b4c9a" stroke-width="4.5" stroke-linecap="round"/>
+            <!-- Strand 2 -->
+            <path d="M 0,30 Q 50,60 100,30 T 200,30 T 300,30 T 400,30 T 500,30 T 600,30 T 700,30 T 800,30 T 900,30 T 1000,30 T 1100,30 T 1200,30" fill="none" stroke="#9370b8" stroke-width="4.5" stroke-linecap="round"/>
+        </svg>
+    </div>
+
+    <!-- ======================== MAIN CONTAINER ======================== -->
+    <main class="max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 space-y-5">
+
+        <!-- 5 Pill Tabs Navigation -->
+        <nav class="flex flex-wrap items-center gap-2 sm:gap-2.5" aria-label="Điều hướng bảng tin">
+            <button data-tab="announcements" class="pill-tab active px-5 py-2.5 rounded-full text-sm font-bold cursor-pointer">
+                Thông báo
+            </button>
+            <button data-tab="tasks" class="pill-tab px-5 py-2.5 rounded-full text-sm font-bold cursor-pointer">
+                Việc cần làm
+            </button>
+            <button data-tab="funds" class="pill-tab px-5 py-2.5 rounded-full text-sm font-bold cursor-pointer">
+                Quỹ lớp
+            </button>
+            <button data-tab="training" class="pill-tab px-5 py-2.5 rounded-full text-sm font-bold cursor-pointer">
+                Rèn luyện
+            </button>
+            <button data-tab="rules" class="pill-tab px-5 py-2.5 rounded-full text-sm font-bold cursor-pointer">
+                Quy định
+            </button>
+        </nav>
+
+        <!-- Admin Mode Status Bar -->
+        <div id="admin-bar" class="bg-white rounded-2xl border border-slate-200/90 px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 shadow-sm transition-colors">
+            <div class="flex items-center gap-2.5 text-sm text-slate-600">
+                <i id="admin-status-icon" class="fa-solid fa-shield-halved text-slate-400"></i>
+                <span id="admin-status-text">Bạn là lớp trưởng, bật quản trị để thêm hoặc sửa nội dung.</span>
+            </div>
+            <button id="btn-toggle-admin" type="button" class="self-start sm:self-auto px-4 py-2 rounded-xl border border-[#6b4c9a] text-[#6b4c9a] hover:bg-[#f0eaf8] text-sm font-bold transition cursor-pointer">
+                Bật quản trị
+            </button>
+        </div>
+
+        <!-- Yellow Pastel Summary Box: "Việc của bạn" -->
+        <section class="bg-[#fef3c7]/90 border border-[#fde68a] rounded-2xl px-5 py-4 shadow-sm">
+            <h2 class="text-sm font-bold text-slate-800">Việc của bạn</h2>
+            <div class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-bold text-slate-900">
+                <button id="summary-link-announcements" type="button" class="underline decoration-slate-700/60 underline-offset-2 hover:text-[#6b4c9a] cursor-pointer">
+                    <span id="stat-unacked-count">0</span> thông báo chưa hưởng ứng
+                </button>
+                <span class="text-slate-500">·</span>
+                <button id="summary-link-tasks" type="button" class="underline decoration-slate-700/60 underline-offset-2 hover:text-[#6b4c9a] cursor-pointer">
+                    <span id="stat-due-soon-count">0</span> việc đến hạn trong 7 ngày, <span id="stat-overdue-count">0</span> đã quá hạn
+                </button>
+            </div>
+        </section>
+
+        <!-- Dynamic Connection Status Notice -->
+        <div id="loading-indicator" class="flex items-center justify-center gap-2.5 py-8 text-sm font-medium text-slate-500">
+            <i class="fa-solid fa-circle-notch fa-spin text-[#6b4c9a]"></i>
+            <span>Đang đồng bộ dữ liệu thời gian thực...</span>
+        </div>
+
+        <!-- ======================== TAB CONTENTS ======================== -->
+
+        <!-- 1. TAB: THÔNG BÁO -->
+        <section id="tab-announcements" class="tab-panel space-y-4 hidden">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div>
+                    <h2 class="text-2xl font-extrabold text-slate-900">Thông báo của lớp</h2>
+                    <p class="text-sm text-slate-500 mt-1">Thông báo có nút Hưởng ứng thì bạn bấm một lần để ban cán sự biết bạn đã đọc.</p>
+                </div>
+                <button id="btn-add-announcement" type="button" class="admin-only hidden inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#6b4c9a] hover:bg-[#573b80] text-white text-sm font-bold shadow-sm transition cursor-pointer">
+                    <i class="fa-solid fa-plus"></i> Thêm thông báo
+                </button>
+            </div>
+            <div id="list-announcements" class="space-y-4"></div>
+        </section>
+
+        <!-- 2. TAB: VIỆC CẦN LÀM -->
+        <section id="tab-tasks" class="tab-panel space-y-4 hidden">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div>
+                    <h2 class="text-2xl font-extrabold text-slate-900">Việc cần làm</h2>
+                    <p class="text-sm text-slate-500 mt-1">Theo dõi hạn chót, phân biệt rõ việc bắt buộc (kèm hậu quả nếu không làm) và không bắt buộc.</p>
+                </div>
+                <button id="btn-add-task" type="button" class="admin-only hidden inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#6b4c9a] hover:bg-[#573b80] text-white text-sm font-bold shadow-sm transition cursor-pointer">
+                    <i class="fa-solid fa-plus"></i> Thêm việc cần làm
+                </button>
+            </div>
+            <div id="list-tasks" class="space-y-4"></div>
+        </section>
+
+        <!-- 3. TAB: QUỸ LỚP -->
+        <section id="tab-funds" class="tab-panel space-y-5 hidden">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div>
+                    <h2 class="text-2xl font-extrabold text-slate-900">Quỹ lớp 26CSH2</h2>
+                    <p class="text-sm text-slate-500 mt-1">Công khai minh bạch các khoản thu, chi và số dư hiện tại của tập thể lớp.</p>
+                </div>
+                <button id="btn-add-fund" type="button" class="admin-only hidden inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#6b4c9a] hover:bg-[#573b80] text-white text-sm font-bold shadow-sm transition cursor-pointer">
+                    <i class="fa-solid fa-plus"></i> Thêm khoản thu/chi
+                </button>
+            </div>
+
+            <!-- 3 Summary Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="bg-white rounded-2xl border border-emerald-200/80 p-5 shadow-sm">
+                    <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-emerald-700">
+                        <span>Tổng thu</span>
+                        <i class="fa-solid fa-arrow-trend-up text-emerald-500 text-sm"></i>
+                    </div>
+                    <p id="fund-total-income" class="text-2xl font-extrabold text-emerald-700 mt-2">0 ₫</p>
+                </div>
+                <div class="bg-white rounded-2xl border border-rose-200/80 p-5 shadow-sm">
+                    <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-rose-700">
+                        <span>Tổng chi</span>
+                        <i class="fa-solid fa-arrow-trend-down text-rose-500 text-sm"></i>
+                    </div>
+                    <p id="fund-total-expense" class="text-2xl font-extrabold text-rose-700 mt-2">0 ₫</p>
+                </div>
+                <div class="bg-[#f0eaf8] rounded-2xl border border-purple-200 p-5 shadow-sm">
+                    <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#6b4c9a]">
+                        <span>Số dư hiện tại</span>
+                        <i class="fa-solid fa-wallet text-[#6b4c9a] text-sm"></i>
+                    </div>
+                    <p id="fund-balance" class="text-2xl font-extrabold text-[#573b80] mt-2">0 ₫</p>
+                </div>
+            </div>
+
+            <!-- Transactions Table -->
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left">
+                        <thead class="bg-slate-50 border-b border-slate-200 text-xs uppercase font-bold text-slate-500">
+                            <tr>
+                                <th class="px-4 py-3">Ngày</th>
+                                <th class="px-4 py-3">Nội dung</th>
+                                <th class="px-4 py-3">Loại</th>
+                                <th class="px-4 py-3 text-right">Số tiền</th>
+                                <th class="px-4 py-3">Người thực hiện</th>
+                                <th class="px-4 py-3 text-right admin-only hidden">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="list-funds" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. TAB: RÈN LUYỆN -->
+        <section id="tab-training" class="tab-panel space-y-4 hidden">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div>
+                    <h2 class="text-2xl font-extrabold text-slate-900">Điểm rèn luyện</h2>
+                    <p class="text-sm text-slate-500 mt-1">Tổng hợp các hoạt động cộng/trừ điểm rèn luyện, tiêu chí và hạn đăng ký.</p>
+                </div>
+                <button id="btn-add-training" type="button" class="admin-only hidden inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#6b4c9a] hover:bg-[#573b80] text-white text-sm font-bold shadow-sm transition cursor-pointer">
+                    <i class="fa-solid fa-plus"></i> Thêm hoạt động
+                </button>
+            </div>
+            <div id="list-training" class="space-y-3.5"></div>
+        </section>
+
+        <!-- 5. TAB: QUY ĐỊNH -->
+        <section id="tab-rules" class="tab-panel space-y-4 hidden">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div>
+                    <h2 class="text-2xl font-extrabold text-slate-900">Quy định chung</h2>
+                    <p class="text-sm text-slate-500 mt-1">Nội quy hoạt động, họp lớp, đóng quỹ và tương tác trong tập thể 26CSH2.</p>
+                </div>
+                <button id="btn-add-rule" type="button" class="admin-only hidden inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#6b4c9a] hover:bg-[#573b80] text-white text-sm font-bold shadow-sm transition cursor-pointer">
+                    <i class="fa-solid fa-plus"></i> Thêm quy định
+                </button>
+            </div>
+            <div id="list-rules" class="space-y-3.5"></div>
+        </section>
+    </main>
+
+    <!-- ======================== FOOTER ======================== -->
+    <footer class="max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 text-center text-xs text-slate-400">
+        © 2026 Lớp Công nghệ Sinh học 26CSH2 • ĐH Khoa học Tự nhiên • Đồng bộ thời gian thực
+    </footer>
+
+    <!-- ======================== MODALS ======================== -->
+
+    <!-- Generic Modal Backdrop -->
+    <div id="modal-overlay" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+        <div id="modal-card" class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-100 p-6">
+            <div class="flex items-center justify-between mb-4">
+                <h3 id="modal-title" class="text-lg font-extrabold text-slate-900">Tiêu đề</h3>
+                <button id="modal-close-btn" type="button" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+    <!-- ======================== FIREBASE & APP LOGIC ======================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Environment globals (provided by Canvas runtime)
+        const appId = typeof __app_id !== 'undefined' ? __app_id : '26csh2-class-board';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+
+        let app, auth, db;
+        let currentUser = null;
+
+        // App State
+        const ADMIN_PIN = '2602';
+        let isAdmin = false;
+        let currentTab = 'announcements';
+        let memberIdentity = loadLocalIdentity();
+
+        // In-memory mirrored data from Firestore
+        let state = {
+            announcements: [],
+            tasks: [],
+            funds: [],
+            training: [],
+            rules: []
+        };
+
+        // Helper for safe localStorage access (for identity only)
+        function loadLocalIdentity() {
+            try {
+                const raw = localStorage.getItem('26csh2_member');
+                return raw ? JSON.parse(raw) : null;
+            } catch {
+                return null;
+            }
+        }
+        function saveLocalIdentity(obj) {
+            memberIdentity = obj;
+            try {
+                localStorage.setItem('26csh2_member', JSON.stringify(obj));
+            } catch {}
+            updateIdentityUI();
+            renderAll();
+        }
+
+        function updateIdentityUI() {
+            const label = document.getElementById('member-identity-label');
+            if (memberIdentity && memberIdentity.name) {
+                label.textContent = `${memberIdentity.name}${memberIdentity.mssv ? ' · ' + memberIdentity.mssv : ''}`;
+            } else {
+                label.textContent = 'Nhập Tên / MSSV';
+            }
+        }
+
+        // Toast Helper (replaces alert)
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = type === 'error'
+                ? 'bg-rose-600 text-white'
+                : type === 'info'
+                    ? 'bg-[#6b4c9a] text-white'
+                    : 'bg-emerald-600 text-white';
+            toast.className = `toast-item pointer-events-auto px-4 py-3 rounded-xl shadow-lg text-sm font-semibold flex items-center gap-2 ${colors}`;
+            toast.innerHTML = `<i class="fa-solid ${type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-check'}"></i><span>${escapeHtml(message)}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3200);
+        }
+
+        function escapeHtml(str = '') {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('vi-VN').format(Number(amount) || 0) + ' ₫';
+        }
+
+        function formatDateVN(isoDate) {
+            if (!isoDate) return '';
+            const parts = isoDate.split('-');
+            if (parts.length !== 3) return isoDate;
+            return `${parts[2]}/${parts[1]}/${parts[0]}`;
+        }
+
+        function getDaysDiffFromToday(isoDate) {
+            if (!isoDate) return null;
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const target = new Date(isoDate + 'T00:00:00');
+            return Math.round((target - today) / (1000 * 60 * 60 * 24));
+        }
+
+        // ======================== MODAL SYSTEM ========================
+        const modalOverlay = document.getElementById('modal-overlay');
+        const modalTitle = document.getElementById('modal-title');
+        const modalBody = document.getElementById('modal-body');
+
+        function openModal(title, htmlContent) {
+            modalTitle.textContent = title;
+            modalBody.innerHTML = htmlContent;
+            modalOverlay.classList.remove('hidden');
+            modalOverlay.classList.add('flex');
+        }
+
+        function closeModal() {
+            modalOverlay.classList.add('hidden');
+            modalOverlay.classList.remove('flex');
+            modalBody.innerHTML = '';
+        }
+
+        document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) closeModal();
+        });
+
+        // Custom Confirm Modal (no window.confirm)
+        function openConfirmModal(message, onConfirm) {
+            openModal('Xác nhận xóa', `
+                <p class="text-sm text-slate-600 mb-5 leading-relaxed">${escapeHtml(message)}</p>
+                <div class="flex justify-end gap-2.5">
+                    <button type="button" id="confirm-cancel" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">Hủy</button>
+                    <button type="button" id="confirm-ok" class="px-4 py-2 rounded-xl text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white cursor-pointer">Xóa ngay</button>
+                </div>
+            `);
+            document.getElementById('confirm-cancel').addEventListener('click', closeModal);
+            document.getElementById('confirm-ok').addEventListener('click', async () => {
+                closeModal();
+                await onConfirm();
+            });
+        }
+
+        // Member Identity Modal
+        function openIdentityModal(afterSaveCallback = null) {
+            openModal('Thông tin thành viên lớp', `
+                <p class="text-xs text-slate-500 mb-4">Nhập Tên và MSSV của bạn để bấm <b>Hưởng ứng (Đã đọc)</b> hoặc đánh dấu <b>Hoàn thành</b> việc cần làm. Thông tin chỉ lưu trên trình duyệt của bạn.</p>
+                <form id="identity-form" class="space-y-3.5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Họ và tên *</label>
+                        <input id="id-name" type="text" required value="${escapeHtml(memberIdentity?.name || '')}" placeholder="Ví dụ: Nguyễn Văn A" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#6b4c9a]/30 focus:border-[#6b4c9a]">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">MSSV (Khuyến nghị)</label>
+                        <input id="id-mssv" type="text" value="${escapeHtml(memberIdentity?.mssv || '')}" placeholder="Ví dụ: 26180001" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#6b4c9a]/30 focus:border-[#6b4c9a]">
+                    </div>
+                    <div class="flex justify-end gap-2 pt-2">
+                        <button type="button" id="id-cancel" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-600 cursor-pointer">Đóng</button>
+                        <button type="submit" class="px-5 py-2 rounded-xl text-sm font-bold bg-[#6b4c9a] hover:bg-[#573b80] text-white cursor-pointer">Lưu thông tin</button>
+                    </div>
+                </form>
+            `);
+            document.getElementById('id-cancel').addEventListener('click', closeModal);
+            document.getElementById('identity-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('id-name').value.trim();
+                const mssv = document.getElementById('id-mssv').value.trim();
+                if (!name) return;
+                saveLocalIdentity({ name, mssv });
+                closeModal();
+                showToast('Đã lưu thông tin thành viên!');
+                if (afterSaveCallback) afterSaveCallback();
+            });
+        }
+
+        document.getElementById('btn-set-identity').addEventListener('click', () => openIdentityModal());
+
+        // ======================== ADMIN MODE TOGGLE ========================
+        function setAdminMode(enabled) {
+            isAdmin = enabled;
+            const bar = document.getElementById('admin-bar');
+            const text = document.getElementById('admin-status-text');
+            const icon = document.getElementById('admin-status-icon');
+            const btn = document.getElementById('btn-toggle-admin');
+
+            if (isAdmin) {
+                bar.classList.add('bg-[#f8f5fc]', 'border-[#cbb5e6]');
+                bar.classList.remove('bg-white', 'border-slate-200/90');
+                icon.className = 'fa-solid fa-shield-check text-[#6b4c9a]';
+                text.innerHTML = '<b class="text-[#573b80]">Đang ở chế độ Quản trị (Lớp trưởng).</b> Bạn có thể thêm, sửa, xóa và xem danh sách đã đọc.';
+                btn.textContent = 'Tắt quản trị';
+                btn.className = 'self-start sm:self-auto px-4 py-2 rounded-xl bg-[#6b4c9a] text-white hover:bg-[#573b80] text-sm font-bold transition cursor-pointer';
+            } else {
+                bar.classList.remove('bg-[#f8f5fc]', 'border-[#cbb5e6]');
+                bar.classList.add('bg-white', 'border-slate-200/90');
+                icon.className = 'fa-solid fa-shield-halved text-slate-400';
+                text.textContent = 'Bạn là lớp trưởng, bật quản trị để thêm hoặc sửa nội dung.';
+                btn.textContent = 'Bật quản trị';
+                btn.className = 'self-start sm:self-auto px-4 py-2 rounded-xl border border-[#6b4c9a] text-[#6b4c9a] hover:bg-[#f0eaf8] text-sm font-bold transition cursor-pointer';
+            }
+
+            document.querySelectorAll('.admin-only').forEach(el => {
+                el.classList.toggle('hidden', !isAdmin);
+            });
+            renderAll();
+        }
+
+        document.getElementById('btn-toggle-admin').addEventListener('click', () => {
+            if (isAdmin) {
+                setAdminMode(false);
+                showToast('Đã tắt chế độ quản trị', 'info');
+            } else {
+                openModal('Xác nhận lớp trưởng', `
+                    <p class="text-sm text-slate-600 mb-3">Nhập mã PIN quản trị để thêm, sửa hoặc xóa nội dung bảng tin.</p>
+                    <p class="text-xs text-[#6b4c9a] bg-[#f0eaf8] px-3 py-2 rounded-xl mb-4"><i class="fa-solid fa-key mr-1"></i> Mã PIN mặc định: <b>2602</b> (bạn có thể đổi trong biến <code>ADMIN_PIN</code> của mã nguồn).</p>
+                    <form id="pin-form" class="space-y-3">
+                        <input id="pin-input" type="password" inputmode="numeric" placeholder="Nhập mã PIN..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#6b4c9a]/30 focus:border-[#6b4c9a]" autofocus>
+                        <div class="flex justify-end gap-2 pt-1">
+                            <button type="button" id="pin-cancel" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-600 cursor-pointer">Hủy</button>
+                            <button type="submit" class="px-5 py-2 rounded-xl text-sm font-bold bg-[#6b4c9a] hover:bg-[#573b80] text-white cursor-pointer">Mở khóa</button>
+                        </div>
+                    </form>
+                `);
+                document.getElementById('pin-cancel').addEventListener('click', closeModal);
+                document.getElementById('pin-form').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const val = document.getElementById('pin-input').value.trim();
+                    if (val === ADMIN_PIN) {
+                        closeModal();
+                        setAdminMode(true);
+                        showToast('Đã bật chế độ quản trị!');
+                    } else {
+                        showToast('Mã PIN chưa đúng (mặc định: 2602)', 'error');
+                    }
+                });
+            }
+        });
+
+        // ======================== TAB NAVIGATION ========================
+        function switchTab(tabName) {
+            currentTab = tabName;
+            document.querySelectorAll('.pill-tab').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.tab === tabName);
+            });
+            document.querySelectorAll('.tab-panel').forEach(panel => {
+                panel.classList.toggle('hidden', panel.id !== `tab-${tabName}`);
+            });
+        }
+
+        document.querySelectorAll('.pill-tab').forEach(btn => {
+            btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+        document.getElementById('summary-link-announcements').addEventListener('click', () => switchTab('announcements'));
+        document.getElementById('summary-link-tasks').addEventListener('click', () => switchTab('tasks'));
+
+        // ======================== FIRESTORE HELPERS ========================
+        function getColRef(name) {
+            return collection(db, 'artifacts', appId, 'public', 'data', name);
+        }
+        function getDocRef(name, id) {
+            return doc(db, 'artifacts', appId, 'public', 'data', name, id);
+        }
+
+        // Seed realistic initial data if collections are empty
+        async function seedInitialDataIfEmpty() {
+            if (!currentUser) return;
+            try {
+                const annSnap = await getDocs(getColRef('announcements'));
+                if (annSnap.empty) {
+                    await addDoc(getColRef('announcements'), {
+                        title: 'Họp lớp cuối học kỳ 1',
+                        category: 'Hành chính',
+                        date: '2026-12-02',
+                        content: 'Toàn thể lớp 26CSH2 có mặt đúng giờ tại phòng F204 để tổng kết học kỳ 1, bình xét điểm rèn luyện và thống nhất kế hoạch ngoại khóa sắp tới. Bạn nào đọc được vui lòng bấm nút Hưởng ứng bên dưới!',
+                        pinned: true,
+                        acks: [],
+                        createdAt: Date.now()
+                    });
+                    await addDoc(getColRef('announcements'), {
+                        title: 'Lịch nộp báo cáo thực hành Sinh học phân tử',
+                        category: 'Học tập',
+                        date: '2026-12-18',
+                        content: 'Các nhóm thực hành nhớ kiểm tra lại số liệu điện di gel agarose và nộp file PDF trên LMS trước 23:59 ngày 22/12/2026.',
+                        pinned: false,
+                        acks: [],
+                        createdAt: Date.now() - 1000
+                    });
+                }
+
+                const taskSnap = await getDocs(getColRef('tasks'));
+                if (taskSnap.empty) {
+                    const dSoon = new Date(); dSoon.setDate(dSoon.getDate() + 3);
+                    const dSoonIso = dSoon.toISOString().split('T')[0];
+                    const dPast = new Date(); dPast.setDate(dPast.getDate() - 2);
+                    const dPastIso = dPast.toISOString().split('T')[0];
+
+                    await addDoc(getColRef('tasks'), {
+                        title: 'Nộp phiếu tự đánh giá điểm rèn luyện HK1',
+                        required: true,
+                        consequence: 'Trừ 10 điểm rèn luyện và không được xét học bổng khuyến khích học tập HK1.',
+                        deadline: dSoonIso,
+                        description: 'Điền đầy đủ minh chứng các hoạt động đã tham gia và gửi bản cứng cho lớp phó học tập.',
+                        completedBy: [],
+                        createdAt: Date.now()
+                    });
+                    await addDoc(getColRef('tasks'), {
+                        title: 'Đăng ký áo đồng phục khoa Công nghệ Sinh học',
+                        required: false,
+                        consequence: '',
+                        deadline: '2026-12-30',
+                        description: 'Khuyến khích các bạn chưa có áo đăng ký để mặc trong ngày hội nghiên cứu khoa học.',
+                        completedBy: [],
+                        createdAt: Date.now() - 1000
+                    });
+                    await addDoc(getColRef('tasks'), {
+                        title: 'Điền form khảo sát môn Hóa sinh',
+                        required: true,
+                        consequence: 'Lớp bị nhắc nhở chung trong buổi giao ban với cố vấn học tập.',
+                        deadline: dPastIso,
+                        description: 'Link khảo sát đã gửi trên nhóm Zalo lớp.',
+                        completedBy: [],
+                        createdAt: Date.now() - 2000
+                    });
+                }
+
+                const fundSnap = await getDocs(getColRef('funds'));
+                if (fundSnap.empty) {
+                    await addDoc(getColRef('funds'), {
+                        date: '2026-11-10',
+                        title: 'Thu quỹ lớp đầu học kỳ (45 bạn x 100.000đ)',
+                        type: 'thu',
+                        amount: 4500000,
+                        person: 'Thủ quỹ Minh Anh',
+                        createdAt: Date.now()
+                    });
+                    await addDoc(getColRef('funds'), {
+                        date: '2026-11-28',
+                        title: 'In tài liệu ôn tập & nước uống họp lớp',
+                        type: 'chi',
+                        amount: 650000,
+                        person: 'Lớp trưởng Hoàng Nam',
+                        createdAt: Date.now() - 1000
+                    });
+                }
+
+                const trSnap = await getDocs(getColRef('training'));
+                if (trSnap.empty) {
+                    await addDoc(getColRef('training'), {
+                        title: 'Tham gia Hội thảo Công nghệ Gene & CAR-T 2026',
+                        points: 5,
+                        type: 'cong',
+                        criteria: 'Mục 2 - Hoạt động học thuật & NCKH (check-in đủ 2 đầu giờ)',
+                        deadline: '2026-12-25',
+                        createdAt: Date.now()
+                    });
+                    await addDoc(getColRef('training'), {
+                        title: 'Vắng họp lớp không có lý do chính đáng',
+                        points: 5,
+                        type: 'tru',
+                        criteria: 'Mục 3 - Ý thức tham gia sinh hoạt tập thể',
+                        deadline: '',
+                        createdAt: Date.now() - 1000
+                    });
+                }
+
+                const ruleSnap = await getDocs(getColRef('rules'));
+                if (ruleSnap.empty) {
+                    await addDoc(getColRef('rules'), {
+                        title: 'Tương tác trên bảng tin & nhóm lớp',
+                        category: 'Hành chính',
+                        content: 'Khi có thông báo gắn nhãn Ghim hoặc Bắt buộc, thành viên phải bấm nút Hưởng ứng (Đã đọc) trong vòng 24 giờ.',
+                        createdAt: Date.now()
+                    });
+                    await addDoc(getColRef('rules'), {
+                        title: 'Quy định đóng quỹ lớp',
+                        category: 'Quỹ lớp',
+                        content: 'Quỹ lớp thu vào đầu mỗi học kỳ, công khai toàn bộ hóa đơn/chứng từ chi tiêu ngay trên mục Quỹ lớp.',
+                        createdAt: Date.now() - 1000
+                    });
+                }
+            } catch (err) {
+                console.error('Seed data error:', err);
+            }
+        }
+
+        // ======================== RENDER FUNCTIONS ========================
+        function getMemberKey() {
+            if (!memberIdentity) return null;
+            return (memberIdentity.mssv || memberIdentity.name).trim().toLowerCase();
+        }
+
+        function updateSummaryBox() {
+            const myKey = getMemberKey();
+            // Unacknowledged announcements
+            const unacked = state.announcements.filter(a => {
+                const acks = Array.isArray(a.acks) ? a.acks : [];
+                if (!myKey) return true;
+                return !acks.some(x => (x.key || (x.mssv || x.name || '').toLowerCase()) === myKey);
+            }).length;
+
+            // Tasks due in 7 days or overdue (excluding completed by me)
+            let dueSoon = 0;
+            let overdue = 0;
+            state.tasks.forEach(t => {
+                const doneArr = Array.isArray(t.completedBy) ? t.completedBy : [];
+                if (myKey && doneArr.includes(myKey)) return;
+                const diff = getDaysDiffFromToday(t.deadline);
+                if (diff === null) return;
+                if (diff < 0) overdue++;
+                else if (diff <= 7) dueSoon++;
+            });
+
+            document.getElementById('stat-unacked-count').textContent = unacked;
+            document.getElementById('stat-due-soon-count').textContent = dueSoon;
+            document.getElementById('stat-overdue-count').textContent = overdue;
+        }
+
+        function renderAnnouncements() {
+            const container = document.getElementById('list-announcements');
+            const sorted = [...state.announcements].sort((a, b) => {
+                if (!!b.pinned !== !!a.pinned) return b.pinned ? 1 : -1;
+                return (b.createdAt || 0) - (a.createdAt || 0);
+            });
+
+            if (sorted.length === 0) {
+                container.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-400">Chưa có thông báo nào.</div>`;
+                return;
+            }
+
+            const myKey = getMemberKey();
+
+            container.innerHTML = sorted.map(item => {
+                const acks = Array.isArray(item.acks) ? item.acks : [];
+                const hasAcked = myKey && acks.some(x => (x.key || (x.mssv || x.name || '').toLowerCase()) === myKey);
+                const catStyle = item.category === 'Học tập'
+                    ? 'bg-sky-100 text-sky-800'
+                    : item.category === 'Sự kiện'
+                        ? 'bg-pink-100 text-pink-800'
+                        : 'bg-[#f0eaf8] text-[#6b4c9a]';
+
+                return `
+                    <article class="bg-white rounded-2xl border ${item.pinned ? 'border-amber-200 shadow-sm' : 'border-slate-200'} p-5 transition hover:border-purple-200">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                            <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+                                ${item.pinned ? `<span class="px-2.5 py-0.5 rounded-full bg-[#fef3c7] text-amber-800"><i class="fa-solid fa-thumbtack mr-1"></i>Ghim</span>` : ''}
+                                <span class="px-2.5 py-0.5 rounded-full ${catStyle}">${escapeHtml(item.category || 'Hành chính')}</span>
+                                <span class="text-slate-400 font-medium">${escapeHtml(formatDateVN(item.date))}</span>
+                            </div>
+                            ${isAdmin ? `
+                                <div class="flex items-center gap-1.5 text-xs">
+                                    <button data-action="pin-ann" data-id="${item.id}" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-amber-100 text-slate-600 hover:text-amber-800 font-semibold cursor-pointer">${item.pinned ? 'Bỏ ghim' : 'Ghim'}</button>
+                                    <button data-action="edit-ann" data-id="${item.id}" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-purple-100 text-slate-600 hover:text-[#6b4c9a] font-semibold cursor-pointer">Sửa</button>
+                                    <button data-action="del-ann" data-id="${item.id}" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-700 font-semibold cursor-pointer">Xóa</button>
+                                </div>
+                            ` : ''}
+                        </div>
+
+                        <h3 class="text-lg font-extrabold text-slate-900">${escapeHtml(item.title)}</h3>
+                        <p class="text-sm text-slate-600 mt-1.5 leading-relaxed whitespace-pre-line">${escapeHtml(item.content)}</p>
+
+                        <div class="mt-4 pt-3.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                            <button data-action="ack-ann" data-id="${item.id}" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition cursor-pointer ${hasAcked ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-[#6b4c9a] hover:bg-[#573b80] text-white shadow-sm'}">
+                                <i class="fa-solid ${hasAcked ? 'fa-circle-check' : 'fa-hand-sparkles'}"></i>
+                                <span>${hasAcked ? 'Đã hưởng ứng (Đã đọc)' : 'Hưởng ứng / Đã đọc'}</span>
+                            </button>
+                            <button data-action="view-acks" data-id="${item.id}" class="text-xs font-semibold text-slate-500 hover:text-[#6b4c9a] cursor-pointer">
+                                <i class="fa-solid fa-users mr-1"></i> ${acks.length} bạn đã đọc
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function renderTasks() {
+            const container = document.getElementById('list-tasks');
+            const sorted = [...state.tasks].sort((a, b) => (a.deadline || '9999').localeCompare(b.deadline || '9999'));
+            const myKey = getMemberKey();
+
+            if (sorted.length === 0) {
+                container.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-400">Chưa có việc cần làm nào.</div>`;
+                return;
+            }
+
+            container.innerHTML = sorted.map(task => {
+                const doneArr = Array.isArray(task.completedBy) ? task.completedBy : [];
+                const isDone = myKey && doneArr.includes(myKey);
+                const diff = getDaysDiffFromToday(task.deadline);
+                let deadlineBadge = '';
+                if (!isDone && diff !== null) {
+                    if (diff < 0) {
+                        deadlineBadge = `<span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-xs font-bold">Quá hạn ${Math.abs(diff)} ngày</span>`;
+                    } else if (diff <= 7) {
+                        deadlineBadge = `<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">${diff === 0 ? 'Hạn hôm nay' : `Còn ${diff} ngày`}</span>`;
+                    }
+                }
+
+                return `
+                    <article class="bg-white rounded-2xl border ${isDone ? 'border-emerald-200 bg-emerald-50/20' : 'border-slate-200'} p-5 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                            <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+                                <span class="px-2.5 py-0.5 rounded-full ${task.required ? 'bg-rose-100 text-rose-700' : 'bg-sky-100 text-sky-700'}">
+                                    ${task.required ? 'Bắt buộc' : 'Không bắt buộc'}
+                                </span>
+                                ${deadlineBadge}
+                                <span class="text-slate-400 font-medium"><i class="fa-regular fa-calendar mr-1"></i>Hạn: ${escapeHtml(formatDateVN(task.deadline) || 'Không giới hạn')}</span>
+                            </div>
+                            ${isAdmin ? `
+                                <div class="flex items-center gap-1.5 text-xs">
+                                    <button data-action="edit-task" data-id="${task.id}" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-purple-100 text-slate-600 hover:text-[#6b4c9a] font-semibold cursor-pointer">Sửa</button>
+                                    <button data-action="del-task" data-id="${task.id}" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-700 font-semibold cursor-pointer">Xóa</button>
+                                </div>
+                            ` : ''}
+                        </div>
+
+                        <h3 class="text-lg font-extrabold ${isDone ? 'line-through text-slate-400' : 'text-slate-900'}">${escapeHtml(task.title)}</h3>
+                        ${task.description ? `<p class="text-sm text-slate-600 mt-1 leading-relaxed">${escapeHtml(task.description)}</p>` : ''}
+
+                        ${task.required && task.consequence ? `
+                            <div class="mt-3 px-3.5 py-2.5 rounded-xl bg-rose-50 border border-rose-200/80 text-xs sm:text-sm text-rose-800">
+                                <span class="font-bold"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Nếu không làm sẽ bị gì:</span> ${escapeHtml(task.consequence)}
+                            </div>
+                        ` : ''}
+
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                            <button data-action="toggle-task-done" data-id="${task.id}" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition cursor-pointer ${isDone ? 'bg-emerald-600 text-white' : 'bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700'}">
+                                <i class="fa-solid ${isDone ? 'fa-check-double' : 'fa-check'}"></i>
+                                <span>${isDone ? 'Đã hoàn thành' : 'Đánh dấu hoàn thành'}</span>
+                            </button>
+                            <span class="text-xs font-medium text-slate-400">${doneArr.length} bạn đã xong</span>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function renderFunds() {
+            let totalIncome = 0;
+            let totalExpense = 0;
+            state.funds.forEach(f => {
+                if (f.type === 'thu') totalIncome += Number(f.amount) || 0;
+                else totalExpense += Number(f.amount) || 0;
+            });
+
+            document.getElementById('fund-total-income').textContent = formatCurrency(totalIncome);
+            document.getElementById('fund-total-expense').textContent = formatCurrency(totalExpense);
+            document.getElementById('fund-balance').textContent = formatCurrency(totalIncome - totalExpense);
+
+            const tbody = document.getElementById('list-funds');
+            const sorted = [...state.funds].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+            if (sorted.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="px-4 py-8 text-center text-sm text-slate-400">Chưa có giao dịch quỹ lớp nào.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = sorted.map(f => `
+                <tr class="hover:bg-slate-50/70">
+                    <td class="px-4 py-3 text-slate-500 whitespace-nowrap">${escapeHtml(formatDateVN(f.date))}</td>
+                    <td class="px-4 py-3 font-semibold text-slate-800">${escapeHtml(f.title)}</td>
+                    <td class="px-4 py-3 whitespace-nowrap">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${f.type === 'thu' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">
+                            ${f.type === 'thu' ? 'Thu' : 'Chi'}
+                        </span>
+                    </td>
+                    <td class="px-4 py-3 text-right font-extrabold whitespace-nowrap ${f.type === 'thu' ? 'text-emerald-700' : 'text-rose-700'}">
+                        ${f.type === 'thu' ? '+' : '-'}${formatCurrency(f.amount)}
+                    </td>
+                    <td class="px-4 py-3 text-slate-500 whitespace-nowrap">${escapeHtml(f.person || '')}</td>
+                    <td class="px-4 py-3 text-right admin-only ${isAdmin ? '' : 'hidden'}">
+                        <button data-action="del-fund" data-id="${f.id}" class="text-xs font-bold text-rose-600 hover:underline cursor-pointer">Xóa</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function renderTraining() {
+            const container = document.getElementById('list-training');
+            if (state.training.length === 0) {
+                container.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-400">Chưa có hoạt động rèn luyện nào.</div>`;
+                return;
+            }
+            container.innerHTML = state.training.map(tr => `
+                <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="space-y-1">
+                        <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+                            <span class="px-2.5 py-0.5 rounded-full ${tr.type === 'tru' ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">
+                                ${tr.type === 'tru' ? `-${tr.points} điểm` : `+${tr.points} điểm`}
+                            </span>
+                            ${tr.deadline ? `<span class="text-slate-400 font-medium">Hạn: ${escapeHtml(formatDateVN(tr.deadline))}</span>` : ''}
+                        </div>
+                        <h3 class="text-base font-extrabold text-slate-900">${escapeHtml(tr.title)}</h3>
+                        <p class="text-sm text-slate-600">${escapeHtml(tr.criteria || '')}</p>
+                    </div>
+                    ${isAdmin ? `
+                        <div class="flex items-center gap-1.5 text-xs shrink-0">
+                            <button data-action="edit-training" data-id="${tr.id}" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-purple-100 text-slate-600 hover:text-[#6b4c9a] font-semibold cursor-pointer">Sửa</button>
+                            <button data-action="del-training" data-id="${tr.id}" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-700 font-semibold cursor-pointer">Xóa</button>
+                        </div>
+                    ` : ''}
+                </article>
+            `).join('');
+        }
+
+        function renderRules() {
+            const container = document.getElementById('list-rules');
+            if (state.rules.length === 0) {
+                container.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-400">Chưa có quy định nào.</div>`;
+                return;
+            }
+            container.innerHTML = state.rules.map(rule => `
+                <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <span class="px-2.5 py-0.5 rounded-full bg-[#f0eaf8] text-[#6b4c9a] text-xs font-bold">${escapeHtml(rule.category || 'Chung')}</span>
+                        ${isAdmin ? `
+                            <div class="flex items-center gap-1.5 text-xs">
+                                <button data-action="edit-rule" data-id="${rule.id}" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-purple-100 text-slate-600 hover:text-[#6b4c9a] font-semibold cursor-pointer">Sửa</button>
+                                <button data-action="del-rule" data-id="${rule.id}" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-700 font-semibold cursor-pointer">Xóa</button>
+                            </div>
+                        ` : ''}
+                    </div>
+                    <h3 class="text-base font-extrabold text-slate-900">${escapeHtml(rule.title)}</h3>
+                    <p class="text-sm text-slate-600 mt-1 leading-relaxed whitespace-pre-line">${escapeHtml(rule.content)}</p>
+                </article>
+            `).join('');
+        }
+
+        function renderAll() {
+            updateSummaryBox();
+            renderAnnouncements();
+            renderTasks();
+            renderFunds();
+            renderTraining();
+            renderRules();
+        }
+
+        // ======================== CRUD FORM MODALS ========================
+        function openAnnouncementForm(item = null) {
+            openModal(item ? 'Sửa thông báo' : 'Thêm thông báo mới', `
+                <form id="ann-form" class="space-y-3.5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Tiêu đề *</label>
+                        <input id="ann-title" required value="${escapeHtml(item?.title || '')}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Nhãn phân loại</label>
+                            <select id="ann-cat" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white">
+                                <option value="Hành chính" ${item?.category === 'Hành chính' ? 'selected' : ''}>Hành chính</option>
+                                <option value="Học tập" ${item?.category === 'Học tập' ? 'selected' : ''}>Học tập</option>
+                                <option value="Sự kiện" ${item?.category === 'Sự kiện' ? 'selected' : ''}>Sự kiện</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Ngày đăng</label>
+                            <input id="ann-date" type="date" value="${escapeHtml(item?.date || new Date().toISOString().split('T')[0])}" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Nội dung chi tiết *</label>
+                        <textarea id="ann-content" rows="4" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">${escapeHtml(item?.content || '')}</textarea>
+                    </div>
+                    <label class="flex items-center gap-2 text-sm font-semibold text-slate-700 cursor-pointer">
+                        <input id="ann-pinned" type="checkbox" ${item?.pinned ? 'checked' : ''} class="w-4 h-4 accent-[#6b4c9a]">
+                        Ghim thông báo này lên đầu
+                    </label>
+                    <div class="flex justify-end gap-2 pt-2">
+                        <button type="button" onclick="document.getElementById('modal-close-btn').click()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-600 cursor-pointer">Hủy</button>
+                        <button type="submit" class="px-5 py-2 rounded-xl text-sm font-bold bg-[#6b4c9a] text-white cursor-pointer">Lưu thông báo</button>
+                    </div>
+                </form>
+            `);
+            document.getElementById('ann-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const payload = {
+                    title: document.getElementById('ann-title').value.trim(),
+                    category: document.getElementById('ann-cat').value,
+                    date: document.getElementById('ann-date').value,
+                    content: document.getElementById('ann-content').value.trim(),
+                    pinned: document.getElementById('ann-pinned').checked
+                };
+                try {
+                    if (item) {
+                        await updateDoc(getDocRef('announcements', item.id), payload);
+                        showToast('Đã cập nhật thông báo');
+                    } else {
+                        await addDoc(getColRef('announcements'), { ...payload, acks: [], createdAt: Date.now() });
+                        showToast('Đã đăng thông báo mới');
+                    }
+                    closeModal();
+                } catch (err) {
+                    showToast('Lỗi lưu dữ liệu', 'error');
+                }
+            });
+        }
+
+        function openTaskForm(item = null) {
+            openModal(item ? 'Sửa việc cần làm' : 'Thêm việc cần làm', `
+                <form id="task-form" class="space-y-3.5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Tên công việc *</label>
+                        <input id="task-title" required value="${escapeHtml(item?.title || '')}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Mức độ</label>
+                            <select id="task-req" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white">
+                                <option value="true" ${item?.required !== false ? 'selected' : ''}>Bắt buộc</option>
+                                <option value="false" ${item?.required === false ? 'selected' : ''}>Không bắt buộc</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Hạn chót (Deadline)</label>
+                            <input id="task-deadline" type="date" value="${escapeHtml(item?.deadline || '')}" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Nếu không làm sẽ bị gì (dành cho việc bắt buộc)</label>
+                        <input id="task-cons" value="${escapeHtml(item?.consequence || '')}" placeholder="VD: Trừ 5 điểm rèn luyện..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Mô tả thêm</label>
+                        <textarea id="task-desc" rows="2" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">${escapeHtml(item?.description || '')}</textarea>
+                    </div>
+                    <div class="flex justify-end gap-2 pt-2">
+                        <button type="button" onclick="document.getElementById('modal-close-btn').click()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-600 cursor-pointer">Hủy</button>
+                        <button type="submit" class="px-5 py-2 rounded-xl text-sm font-bold bg-[#6b4c9a] text-white cursor-pointer">Lưu việc</button>
+                    </div>
+                </form>
+            `);
+            document.getElementById('task-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const payload = {
+                    title: document.getElementById('task-title').value.trim(),
+                    required: document.getElementById('task-req').value === 'true',
+                    deadline: document.getElementById('task-deadline').value,
+                    consequence: document.getElementById('task-cons').value.trim(),
+                    description: document.getElementById('task-desc').value.trim()
+                };
+                try {
+                    if (item) {
+                        await updateDoc(getDocRef('tasks', item.id), payload);
+                        showToast('Đã cập nhật việc cần làm');
+                    } else {
+                        await addDoc(getColRef('tasks'), { ...payload, completedBy: [], createdAt: Date.now() });
+                        showToast('Đã thêm việc cần làm');
+                    }
+                    closeModal();
+                } catch {
+                    showToast('Lỗi lưu dữ liệu', 'error');
+                }
+            });
+        }
+
+        function openFundForm() {
+            openModal('Thêm khoản thu / chi quỹ lớp', `
+                <form id="fund-form" class="space-y-3.5">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Loại giao dịch</label>
+                            <select id="fund-type" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white">
+                                <option value="thu">Thu vào</option>
+                                <option value="chi">Chi ra</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Ngày</label>
+                            <input id="fund-date" type="date" value="${new Date().toISOString().split('T')[0]}" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Nội dung *</label>
+                        <input id="fund-title" required placeholder="VD: Mua nước uống họp lớp..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Số tiền (VNĐ) *</label>
+                            <input id="fund-amount" type="number" min="0" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Người thực hiện</label>
+                            <input id="fund-person" placeholder="VD: Thủ quỹ" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+                        </div>
+                    </div>
+                    <div class="flex justify-end gap-2 pt-2">
+                        <button type="button" onclick="document.getElementById('modal-close-btn').click()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-600 cursor-pointer">Hủy</button>
+                        <button type="submit" class="px-5 py-2 rounded-xl text-sm font-bold bg-[#6b4c9a] text-white cursor-pointer">Lưu khoản này</button>
+                    </div>
+                </form>
+            `);
+            document.getElementById('fund-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                try {
+                    await addDoc(getColRef('funds'), {
+                        type: document.getElementById('fund-type').value,
+                        date: document.getElementById('fund-date').value,
+                        title: document.getElementById('fund-title').value.trim(),
+                        amount: Number(document.getElementById('fund-amount').value) || 0,
+                        person: document.getElementById('fund-person').value.trim(),
+                        createdAt: Date.now()
+                    });
+                    closeModal();
+                    showToast('Đã ghi nhận giao dịch quỹ lớp');
+                } catch {
+                    showToast('Lỗi lưu dữ liệu', 'error');
+                }
+            });
+        }
+
+        function openTrainingForm(item = null) {
+            openModal(item ? 'Sửa hoạt động rèn luyện' : 'Thêm hoạt động rèn luyện', `
+                <form id="tr-form" class="space-y-3.5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Tên hoạt động *</label>
+                        <input id="tr-title" required value="${escapeHtml(item?.title || '')}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+                    </div>
+                    <div class="grid grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Loại</label>
+                            <select id="tr-type" class="w-full px-2.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white">
+                                <option value="cong" ${item?.type !== 'tru' ? 'selected' : ''}>Cộng điểm</option>
+                                <option value="tru" ${item?.type === 'tru' ? 'selected' : ''}>Trừ điểm</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Số điểm</label>
+                            <input id="tr-points" type="number" min="1" value="${escapeHtml(item?.points || 5)}" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Hạn ĐK</label>
+                            <input id="tr-deadline" type="date" value="${escapeHtml(item?.deadline || '')}" class="w-full px-2.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Tiêu chí / Ghi chú</label>
+                        <textarea id="tr-criteria" rows="2" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">${escapeHtml(item?.criteria || '')}</textarea>
+                    </div>
+                    <div class="flex justify-end gap-2 pt-2">
+                        <button type="button" onclick="document.getElementById('modal-close-btn').click()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-600 cursor-pointer">Hủy</button>
+                        <button type="submit" class="px-5 py-2 rounded-xl text-sm font-bold bg-[#6b4c9a] text-white cursor-pointer">Lưu</button>
+                    </div>
+                </form>
+            `);
+            document.getElementById('tr-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const payload = {
+                    title: document.getElementById('tr-title').value.trim(),
+                    type: document.getElementById('tr-type').value,
+                    points: Number(document.getElementById('tr-points').value) || 0,
+                    deadline: document.getElementById('tr-deadline').value,
+                    criteria: document.getElementById('tr-criteria').value.trim()
+                };
+                try {
+                    if (item) await updateDoc(getDocRef('training', item.id), payload);
+                    else await addDoc(getColRef('training'), { ...payload, createdAt: Date.now() });
+                    closeModal();
+                    showToast('Đã lưu hoạt động rèn luyện');
+                } catch {
+                    showToast('Lỗi lưu dữ liệu', 'error');
+                }
+            });
+        }
+
+        function openRuleForm(item = null) {
+            openModal(item ? 'Sửa quy định' : 'Thêm quy định mới', `
+                <form id="rule-form" class="space-y-3.5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Tiêu đề quy định *</label>
+                        <input id="rule-title" required value="${escapeHtml(item?.title || '')}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Nhóm</label>
+                        <input id="rule-cat" value="${escapeHtml(item?.category || 'Chung')}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Nội dung chi tiết *</label>
+                        <textarea id="rule-content" rows="4" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">${escapeHtml(item?.content || '')}</textarea>
+                    </div>
+                    <div class="flex justify-end gap-2 pt-2">
+                        <button type="button" onclick="document.getElementById('modal-close-btn').click()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-600 cursor-pointer">Hủy</button>
+                        <button type="submit" class="px-5 py-2 rounded-xl text-sm font-bold bg-[#6b4c9a] text-white cursor-pointer">Lưu quy định</button>
+                    </div>
+                </form>
+            `);
+            document.getElementById('rule-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const payload = {
+                    title: document.getElementById('rule-title').value.trim(),
+                    category: document.getElementById('rule-cat').value.trim() || 'Chung',
+                    content: document.getElementById('rule-content').value.trim()
+                };
+                try {
+                    if (item) await updateDoc(getDocRef('rules', item.id), payload);
+                    else await addDoc(getColRef('rules'), { ...payload, createdAt: Date.now() });
+                    closeModal();
+                    showToast('Đã lưu quy định');
+                } catch {
+                    showToast('Lỗi lưu dữ liệu', 'error');
+                }
+            });
+        }
+
+        // Bind "+ Thêm ..." buttons
+        document.getElementById('btn-add-announcement').addEventListener('click', () => openAnnouncementForm());
+        document.getElementById('btn-add-task').addEventListener('click', () => openTaskForm());
+        document.getElementById('btn-add-fund').addEventListener('click', () => openFundForm());
+        document.getElementById('btn-add-training').addEventListener('click', () => openTrainingForm());
+        document.getElementById('btn-add-rule').addEventListener('click', () => openRuleForm());
+
+        // ======================== GLOBAL ACTION DELEGATION ========================
+        document.addEventListener('click', async (e) => {
+            const btn = e.target.closest('button[data-action]');
+            if (!btn) return;
+            const action = btn.dataset.action;
+            const id = btn.dataset.id;
+
+            // --- ANNOUNCEMENT ACTIONS ---
+            if (action === 'ack-ann') {
+                const item = state.announcements.find(x => x.id === id);
+                if (!item) return;
+                const doAck = async () => {
+                    const key = getMemberKey();
+                    const acks = Array.isArray(item.acks) ? [...item.acks] : [];
+                    if (acks.some(x => (x.key || (x.mssv || x.name || '').toLowerCase()) === key)) {
+                        showToast('Bạn đã hưởng ứng thông báo này rồi!', 'info');
+                        return;
+                    }
+                    acks.push({
+                        key,
+                        name: memberIdentity.name,
+                        mssv: memberIdentity.mssv || '',
+                        time: new Date().toLocaleString('vi-VN')
+                    });
+                    await updateDoc(getDocRef('announcements', id), { acks });
+                    showToast('Đã ghi nhận bạn đã đọc!');
+                };
+                if (!memberIdentity || !memberIdentity.name) openIdentityModal(doAck);
+                else await doAck();
+            }
+            if (action === 'view-acks') {
+                const item = state.announcements.find(x => x.id === id);
+                if (!item) return;
+                const acks = Array.isArray(item.acks) ? item.acks : [];
+                const listHtml = acks.length === 0
+                    ? `<p class="text-sm text-slate-400 text-center py-4">Chưa có bạn nào bấm hưởng ứng.</p>`
+                    : `<ul class="divide-y divide-slate-100 max-h-64 overflow-y-auto">${acks.map(a => `
+                        <li class="py-2.5 flex items-center justify-between text-sm">
+                            <span class="font-semibold text-slate-800">${escapeHtml(a.name)} ${a.mssv ? `<span class="text-slate-400 font-normal">(${escapeHtml(a.mssv)})</span>` : ''}</span>
+                            <span class="text-xs text-slate-400">${escapeHtml(a.time || '')}</span>
+                        </li>`).join('')}</ul>`;
+                openModal(`Danh sách đã đọc (${acks.length})`, listHtml);
+            }
+            if (action === 'pin-ann') {
+                const item = state.announcements.find(x => x.id === id);
+                if (item) await updateDoc(getDocRef('announcements', id), { pinned: !item.pinned });
+            }
+            if (action === 'edit-ann') openAnnouncementForm(state.announcements.find(x => x.id === id));
+            if (action === 'del-ann') openConfirmModal('Bạn chắc chắn muốn xóa thông báo này?', () => deleteDoc(getDocRef('announcements', id)));
+
+            // --- TASK ACTIONS ---
+            if (action === 'toggle-task-done') {
+                const task = state.tasks.find(x => x.id === id);
+                if (!task) return;
+                const doToggle = async () => {
+                    const key = getMemberKey();
+                    let arr = Array.isArray(task.completedBy) ? [...task.completedBy] : [];
+                    if (arr.includes(key)) {
+                        arr = arr.filter(k => k !== key);
+                        showToast('Đã bỏ đánh dấu hoàn thành', 'info');
+                    } else {
+                        arr.push(key);
+                        showToast('Tuyệt vời! Đã hoàn thành');
+                    }
+                    await updateDoc(getDocRef('tasks', id), { completedBy: arr });
+                };
+                if (!memberIdentity || !memberIdentity.name) openIdentityModal(doToggle);
+                else await doToggle();
+            }
+            if (action === 'edit-task') openTaskForm(state.tasks.find(x => x.id === id));
+            if (action === 'del-task') openConfirmModal('Bạn chắc chắn muốn xóa việc cần làm này?', () => deleteDoc(getDocRef('tasks', id)));
+
+            // --- FUND ACTIONS ---
+            if (action === 'del-fund') openConfirmModal('Xóa khoản thu/chi này khỏi quỹ lớp?', () => deleteDoc(getDocRef('funds', id)));
+
+            // --- TRAINING ACTIONS ---
+            if (action === 'edit-training') openTrainingForm(state.training.find(x => x.id === id));
+            if (action === 'del-training') openConfirmModal('Xóa hoạt động rèn luyện này?', () => deleteDoc(getDocRef('training', id)));
+
+            // --- RULE ACTIONS ---
+            if (action === 'edit-rule') openRuleForm(state.rules.find(x => x.id === id));
+            if (action === 'del-rule') openConfirmModal('Xóa quy định này?', () => deleteDoc(getDocRef('rules', id)));
+        });
+
+        // ======================== BOOTSTRAP & REAL-TIME LISTENERS ========================
+        async function initApp() {
+            updateIdentityUI();
+            if (!firebaseConfig) {
+                document.getElementById('loading-indicator').innerHTML = `<span class="text-rose-600">Chưa có cấu hình Firebase.</span>`;
+                return;
+            }
+
+            try {
+                app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                // Auth FIRST before any Firestore query
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+                currentUser = auth.currentUser;
+                if (!currentUser) return;
+
+                // Seed initial realistic data if database is blank
+                await seedInitialDataIfEmpty();
+
+                // Attach real-time listeners (simple collection queries only)
+                const collections = ['announcements', 'tasks', 'funds', 'training', 'rules'];
+                let loadedCount = 0;
+
+                collections.forEach(name => {
+                    onSnapshot(
+                        getColRef(name),
+                        (snapshot) => {
+                            state[name] = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                            loadedCount++;
+                            if (loadedCount >= collections.length) {
+                                document.getElementById('loading-indicator').classList.add('hidden');
+                                switchTab(currentTab);
+                            }
+                            renderAll();
+                        },
+                        (error) => {
+                            console.error(`Snapshot error (${name}):`, error);
+                            showToast(`Không thể tải dữ liệu ${name}`, 'error');
+                        }
+                    );
+                });
+            } catch (err) {
+                console.error('Init error:', err);
+                document.getElementById('loading-indicator').innerHTML = `<span class="text-rose-600">Lỗi kết nối: ${escapeHtml(err.message)}</span>`;
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
