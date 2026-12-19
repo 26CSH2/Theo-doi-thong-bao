@@ -93,300 +93,17 @@
                 </div>
 
                 <!-- Member Identity Pill (Name / MSSV) -->
-                <div class="flex items-center gap-2 self-start sm:self-auto">
+                <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+                    <span id="sync-status-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-[11px] font-bold text-amber-700" title="Trạng thái đồng bộ dữ liệu">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <span id="sync-status-text">Đang kết nối...</span>
+                    </span>
                     <button id="btn-set-identity" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/90 hover:bg-white border border-purple-200 text-xs sm:text-sm font-semibold text-[#573b80] shadow-sm transition cursor-pointer">
                         <i class="fa-regular fa-id-card text-[#6b4c9a]"></i>
                         <span id="member-identity-label">Nhập Tên / MSSV</span>
                     </button>
                 </div>
-            </div>
-        </div>
-    </header>
-
-    <!-- ======================== DECORATIVE DNA DOUBLE-HELIX BORDER ======================== -->
-    <div class="dna-border-wrapper w-full border-b border-purple-200/70">
-        <svg class="w-full h-10 sm:h-12" viewBox="0 0 1200 60" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <!-- Base pairs (rungs) -->
-            <g stroke-width="4" stroke-linecap="round" opacity="0.85">
-                <line x1="20" y1="16" x2="20" y2="44" stroke="#f9a8d4"/>
-                <line x1="40" y1="12" x2="40" y2="48" stroke="#93c5fd"/>
-                <line x1="60" y1="16" x2="60" y2="44" stroke="#86efac"/>
-                <line x1="80" y1="24" x2="80" y2="36" stroke="#fde047"/>
-
-                <line x1="120" y1="24" x2="120" y2="36" stroke="#fdba74"/>
-                <line x1="140" y1="16" x2="140" y2="44" stroke="#c4b5fd"/>
-                <line x1="160" y1="12" x2="160" y2="48" stroke="#f9a8d4"/>
-                <line x1="180" y1="16" x2="180" y2="44" stroke="#93c5fd"/>
-
-                <line x1="220" y1="16" x2="220" y2="44" stroke="#86efac"/>
-                <line x1="240" y1="12" x2="240" y2="48" stroke="#fde047"/>
-                <line x1="260" y1="16" x2="260" y2="44" stroke="#f9a8d4"/>
-                <line x1="280" y1="24" x2="280" y2="36" stroke="#93c5fd"/>
-
-                <line x1="320" y1="24" x2="320" y2="36" stroke="#c4b5fd"/>
-                <line x1="340" y1="16" x2="340" y2="44" stroke="#86efac"/>
-                <line x1="360" y1="12" x2="360" y2="48" stroke="#fdba74"/>
-                <line x1="380" y1="16" x2="380" y2="44" stroke="#93c5fd"/>
-
-                <line x1="420" y1="16" x2="420" y2="44" stroke="#f9a8d4"/>
-                <line x1="440" y1="12" x2="440" y2="48" stroke="#c4b5fd"/>
-                <line x1="460" y1="16" x2="460" y2="44" stroke="#fde047"/>
-                <line x1="480" y1="24" x2="480" y2="36" stroke="#86efac"/>
-
-                <line x1="520" y1="24" x2="520" y2="36" stroke="#93c5fd"/>
-                <line x1="540" y1="16" x2="540" y2="44" stroke="#f9a8d4"/>
-                <line x1="560" y1="12" x2="560" y2="48" stroke="#86efac"/>
-                <line x1="580" y1="16" x2="580" y2="44" stroke="#fdba74"/>
-
-                <line x1="620" y1="16" x2="620" y2="44" stroke="#c4b5fd"/>
-                <line x1="640" y1="12" x2="640" y2="48" stroke="#93c5fd"/>
-                <line x1="660" y1="16" x2="660" y2="44" stroke="#f9a8d4"/>
-                <line x1="680" y1="24" x2="680" y2="36" stroke="#fde047"/>
-
-                <line x1="720" y1="24" x2="720" y2="36" stroke="#86efac"/>
-                <line x1="740" y1="16" x2="740" y2="44" stroke="#fdba74"/>
-                <line x1="760" y1="12" x2="760" y2="48" stroke="#c4b5fd"/>
-                <line x1="780" y1="16" x2="780" y2="44" stroke="#f9a8d4"/>
-
-                <line x1="820" y1="16" x2="820" y2="44" stroke="#93c5fd"/>
-                <line x1="840" y1="12" x2="840" y2="48" stroke="#86efac"/>
-                <line x1="860" y1="16" x2="860" y2="44" stroke="#fde047"/>
-                <line x1="880" y1="24" x2="880" y2="36" stroke="#f9a8d4"/>
-
-                <line x1="920" y1="24" x2="920" y2="36" stroke="#c4b5fd"/>
-                <line x1="940" y1="16" x2="940" y2="44" stroke="#93c5fd"/>
-                <line x1="960" y1="12" x2="960" y2="48" stroke="#fdba74"/>
-                <line x1="980" y1="16" x2="980" y2="44" stroke="#86efac"/>
-
-                <line x1="1020" y1="16" x2="1020" y2="44" stroke="#f9a8d4"/>
-                <line x1="1040" y1="12" x2="1040" y2="48" stroke="#c4b5fd"/>
-                <line x1="1060" y1="16" x2="1060" y2="44" stroke="#93c5fd"/>
-                <line x1="1080" y1="24" x2="1080" y2="36" stroke="#fde047"/>
-
-                <line x1="1120" y1="24" x2="1120" y2="36" stroke="#86efac"/>
-                <line x1="1140" y1="16" x2="1140" y2="44" stroke="#f9a8d4"/>
-                <line x1="1160" y1="12" x2="1160" y2="48" stroke="#fdba74"/>
-                <line x1="1180" y1="16" x2="1180" y2="44" stroke="#93c5fd"/>
-            </g>
-            <!-- Strand 1 -->
-            <path d="M 0,30 Q 50,0 100,30 T 200,30 T 300,30 T 400,30 T 500,30 T 600,30 T 700,30 T 800,30 T 900,30 T 1000,30 T 1100,30 T 1200,30" fill="none" stroke="#6b4c9a" stroke-width="4.5" stroke-linecap="round"/>
-            <!-- Strand 2 -->
-            <path d="M 0,30 Q 50,60 100,30 T 200,30 T 300,30 T 400,30 T 500,30 T 600,30 T 700,30 T 800,30 T 900,30 T 1000,30 T 1100,30 T 1200,30" fill="none" stroke="#9370b8" stroke-width="4.5" stroke-linecap="round"/>
-        </svg>
-    </div>
-
-    <!-- ======================== MAIN CONTAINER ======================== -->
-    <main class="max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 space-y-5">
-
-        <!-- 5 Pill Tabs Navigation -->
-        <nav class="flex flex-wrap items-center gap-2 sm:gap-2.5" aria-label="Điều hướng bảng tin">
-            <button data-tab="announcements" class="pill-tab active px-5 py-2.5 rounded-full text-sm font-bold cursor-pointer">
-                Thông báo
-            </button>
-            <button data-tab="tasks" class="pill-tab px-5 py-2.5 rounded-full text-sm font-bold cursor-pointer">
-                Việc cần làm
-            </button>
-            <button data-tab="funds" class="pill-tab px-5 py-2.5 rounded-full text-sm font-bold cursor-pointer">
-                Quỹ lớp
-            </button>
-            <button data-tab="training" class="pill-tab px-5 py-2.5 rounded-full text-sm font-bold cursor-pointer">
-                Rèn luyện
-            </button>
-            <button data-tab="rules" class="pill-tab px-5 py-2.5 rounded-full text-sm font-bold cursor-pointer">
-                Quy định
-            </button>
-        </nav>
-
-        <!-- Admin Mode Status Bar -->
-        <div id="admin-bar" class="bg-white rounded-2xl border border-slate-200/90 px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 shadow-sm transition-colors">
-            <div class="flex items-center gap-2.5 text-sm text-slate-600">
-                <i id="admin-status-icon" class="fa-solid fa-shield-halved text-slate-400"></i>
-                <span id="admin-status-text">Bạn là lớp trưởng, bật quản trị để thêm hoặc sửa nội dung.</span>
-            </div>
-            <button id="btn-toggle-admin" type="button" class="self-start sm:self-auto px-4 py-2 rounded-xl border border-[#6b4c9a] text-[#6b4c9a] hover:bg-[#f0eaf8] text-sm font-bold transition cursor-pointer">
-                Bật quản trị
-            </button>
-        </div>
-
-        <!-- Yellow Pastel Summary Box: "Việc của bạn" -->
-        <section class="bg-[#fef3c7]/90 border border-[#fde68a] rounded-2xl px-5 py-4 shadow-sm">
-            <h2 class="text-sm font-bold text-slate-800">Việc của bạn</h2>
-            <div class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-bold text-slate-900">
-                <button id="summary-link-announcements" type="button" class="underline decoration-slate-700/60 underline-offset-2 hover:text-[#6b4c9a] cursor-pointer">
-                    <span id="stat-unacked-count">0</span> thông báo chưa hưởng ứng
-                </button>
-                <span class="text-slate-500">·</span>
-                <button id="summary-link-tasks" type="button" class="underline decoration-slate-700/60 underline-offset-2 hover:text-[#6b4c9a] cursor-pointer">
-                    <span id="stat-due-soon-count">0</span> việc đến hạn trong 7 ngày, <span id="stat-overdue-count">0</span> đã quá hạn
-                </button>
-            </div>
-        </section>
-
-        <!-- Dynamic Connection Status Notice -->
-        <div id="loading-indicator" class="flex items-center justify-center gap-2.5 py-8 text-sm font-medium text-slate-500">
-            <i class="fa-solid fa-circle-notch fa-spin text-[#6b4c9a]"></i>
-            <span>Đang đồng bộ dữ liệu thời gian thực...</span>
-        </div>
-
-        <!-- ======================== TAB CONTENTS ======================== -->
-
-        <!-- 1. TAB: THÔNG BÁO -->
-        <section id="tab-announcements" class="tab-panel space-y-4 hidden">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-                <div>
-                    <h2 class="text-2xl font-extrabold text-slate-900">Thông báo của lớp</h2>
-                    <p class="text-sm text-slate-500 mt-1">Thông báo có nút Hưởng ứng thì bạn bấm một lần để ban cán sự biết bạn đã đọc.</p>
-                </div>
-                <button id="btn-add-announcement" type="button" class="admin-only hidden inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#6b4c9a] hover:bg-[#573b80] text-white text-sm font-bold shadow-sm transition cursor-pointer">
-                    <i class="fa-solid fa-plus"></i> Thêm thông báo
-                </button>
-            </div>
-            <div id="list-announcements" class="space-y-4"></div>
-        </section>
-
-        <!-- 2. TAB: VIỆC CẦN LÀM -->
-        <section id="tab-tasks" class="tab-panel space-y-4 hidden">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-                <div>
-                    <h2 class="text-2xl font-extrabold text-slate-900">Việc cần làm</h2>
-                    <p class="text-sm text-slate-500 mt-1">Theo dõi hạn chót, phân biệt rõ việc bắt buộc (kèm hậu quả nếu không làm) và không bắt buộc.</p>
-                </div>
-                <button id="btn-add-task" type="button" class="admin-only hidden inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#6b4c9a] hover:bg-[#573b80] text-white text-sm font-bold shadow-sm transition cursor-pointer">
-                    <i class="fa-solid fa-plus"></i> Thêm việc cần làm
-                </button>
-            </div>
-            <div id="list-tasks" class="space-y-4"></div>
-        </section>
-
-        <!-- 3. TAB: QUỸ LỚP -->
-        <section id="tab-funds" class="tab-panel space-y-5 hidden">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-                <div>
-                    <h2 class="text-2xl font-extrabold text-slate-900">Quỹ lớp 26CSH2</h2>
-                    <p class="text-sm text-slate-500 mt-1">Công khai minh bạch các khoản thu, chi và số dư hiện tại của tập thể lớp.</p>
-                </div>
-                <button id="btn-add-fund" type="button" class="admin-only hidden inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#6b4c9a] hover:bg-[#573b80] text-white text-sm font-bold shadow-sm transition cursor-pointer">
-                    <i class="fa-solid fa-plus"></i> Thêm khoản thu/chi
-                </button>
-            </div>
-
-            <!-- 3 Summary Cards -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div class="bg-white rounded-2xl border border-emerald-200/80 p-5 shadow-sm">
-                    <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-emerald-700">
-                        <span>Tổng thu</span>
-                        <i class="fa-solid fa-arrow-trend-up text-emerald-500 text-sm"></i>
-                    </div>
-                    <p id="fund-total-income" class="text-2xl font-extrabold text-emerald-700 mt-2">0 ₫</p>
-                </div>
-                <div class="bg-white rounded-2xl border border-rose-200/80 p-5 shadow-sm">
-                    <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-rose-700">
-                        <span>Tổng chi</span>
-                        <i class="fa-solid fa-arrow-trend-down text-rose-500 text-sm"></i>
-                    </div>
-                    <p id="fund-total-expense" class="text-2xl font-extrabold text-rose-700 mt-2">0 ₫</p>
-                </div>
-                <div class="bg-[#f0eaf8] rounded-2xl border border-purple-200 p-5 shadow-sm">
-                    <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#6b4c9a]">
-                        <span>Số dư hiện tại</span>
-                        <i class="fa-solid fa-wallet text-[#6b4c9a] text-sm"></i>
-                    </div>
-                    <p id="fund-balance" class="text-2xl font-extrabold text-[#573b80] mt-2">0 ₫</p>
-                </div>
-            </div>
-
-            <!-- Transactions Table -->
-            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
-                <div class="overflow-x-auto">
-                    <table class="w-full text-sm text-left">
-                        <thead class="bg-slate-50 border-b border-slate-200 text-xs uppercase font-bold text-slate-500">
-                            <tr>
-                                <th class="px-4 py-3">Ngày</th>
-                                <th class="px-4 py-3">Nội dung</th>
-                                <th class="px-4 py-3">Loại</th>
-                                <th class="px-4 py-3 text-right">Số tiền</th>
-                                <th class="px-4 py-3">Người thực hiện</th>
-                                <th class="px-4 py-3 text-right admin-only hidden">Thao tác</th>
-                            </tr>
-                        </thead>
-                        <tbody id="list-funds" class="divide-y divide-slate-100"></tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
-
-        <!-- 4. TAB: RÈN LUYỆN -->
-        <section id="tab-training" class="tab-panel space-y-4 hidden">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-                <div>
-                    <h2 class="text-2xl font-extrabold text-slate-900">Điểm rèn luyện</h2>
-                    <p class="text-sm text-slate-500 mt-1">Tổng hợp các hoạt động cộng/trừ điểm rèn luyện, tiêu chí và hạn đăng ký.</p>
-                </div>
-                <button id="btn-add-training" type="button" class="admin-only hidden inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#6b4c9a] hover:bg-[#573b80] text-white text-sm font-bold shadow-sm transition cursor-pointer">
-                    <i class="fa-solid fa-plus"></i> Thêm hoạt động
-                </button>
-            </div>
-            <div id="list-training" class="space-y-3.5"></div>
-        </section>
-
-        <!-- 5. TAB: QUY ĐỊNH -->
-        <section id="tab-rules" class="tab-panel space-y-4 hidden">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-                <div>
-                    <h2 class="text-2xl font-extrabold text-slate-900">Quy định chung</h2>
-                    <p class="text-sm text-slate-500 mt-1">Nội quy hoạt động, họp lớp, đóng quỹ và tương tác trong tập thể 26CSH2.</p>
-                </div>
-                <button id="btn-add-rule" type="button" class="admin-only hidden inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#6b4c9a] hover:bg-[#573b80] text-white text-sm font-bold shadow-sm transition cursor-pointer">
-                    <i class="fa-solid fa-plus"></i> Thêm quy định
-                </button>
-            </div>
-            <div id="list-rules" class="space-y-3.5"></div>
-        </section>
-    </main>
-
-    <!-- ======================== FOOTER ======================== -->
-    <footer class="max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 text-center text-xs text-slate-400">
-        © 2026 Lớp Công nghệ Sinh học 26CSH2 • ĐH Khoa học Tự nhiên • Đồng bộ thời gian thực
-    </footer>
-
-    <!-- ======================== MODALS ======================== -->
-
-    <!-- Generic Modal Backdrop -->
-    <div id="modal-overlay" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
-        <div id="modal-card" class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-100 p-6">
-            <div class="flex items-center justify-between mb-4">
-                <h3 id="modal-title" class="text-lg font-extrabold text-slate-900">Tiêu đề</h3>
-                <button id="modal-close-btn" type="button" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 cursor-pointer">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-            <div id="modal-body"></div>
-        </div>
-    </div>
-
-    <!-- Toast Container -->
-    <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
-
-    <!-- ======================== FIREBASE & APP LOGIC ======================== -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-        // Environment globals (provided by Canvas runtime)
-        const appId = typeof __app_id !== 'undefined' ? __app_id : '26csh2-class-board';
-        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
-
-        let app, auth, db;
-        let currentUser = null;
-
-        // App State
-        const ADMIN_PIN = '2602';
-        let isAdmin = false;
-        let currentTab = 'announcements';
-        let memberIdentity = loadLocalIdentity();
-
-        // In-memory mirrored data from Firestore
+        // In-memory mirrored data from Firestore or localStorage fallback
         let state = {
             announcements: [],
             tasks: [],
@@ -395,13 +112,306 @@
             rules: []
         };
 
-        // Helper for safe localStorage access (for identity only)
-        function loadLocalIdentity() {
+        // Sync mode tracking: 'cloud' | 'local' | 'connecting'
+        let syncMode = 'connecting';
+        let authReadyPromise = null;
+        let activeDraftKey = null;
+
+        function setSyncBadge(mode, tooltip = '') {
+            syncMode = mode;
+            const badge = document.getElementById('sync-status-badge');
+            const text = document.getElementById('sync-status-text');
+            if (!badge || !text) return;
+            if (mode === 'cloud') {
+                badge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-bold text-emerald-700';
+                badge.innerHTML = `<i class="fa-solid fa-cloud-check"></i><span>Đồng bộ đám mây</span>`;
+            } else if (mode === 'local') {
+                badge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-[11px] font-bold text-amber-800';
+                badge.innerHTML = `<i class="fa-solid fa-hard-drive"></i><span>Lưu trên trình duyệt</span>`;
+            } else {
+                badge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-[11px] font-bold text-slate-600';
+                badge.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i><span>Đang kết nối...</span>`;
+            }
+            if (tooltip) badge.title = tooltip;
+        }
+
+        // Helper for safe localStorage state persistence (Hybrid Fallback)
+        function saveLocalState() {
             try {
-                const raw = localStorage.getItem('26csh2_member');
-                return raw ? JSON.parse(raw) : null;
-            } catch {
-                return null;
+                localStorage.setItem(`26csh2_state_${appId}`, JSON.stringify(state));
+            } catch (e) {
+                console.warn('Cannot save local state:', e);
+            }
+        }
+
+        function loadLocalState() {
+            try {
+                const raw = localStorage.getItem(`26csh2_state_${appId}`);
+                if (!raw) return false;
+                const parsed = JSON.parse(raw);
+                if (parsed && typeof parsed === 'object') {
+                    ['announcements', 'tasks', 'funds', 'training', 'rules'].forEach(k => {
+                        if (Array.isArray(parsed[k])) state[k] = parsed[k];
+                    });
+                    return true;
+                }
+            } catch (e) {
+                console.warn('Cannot load local state:', e);
+            }
+            return false;
+        }
+
+        // Strip undefined fields (Firestore rejects undefined values)
+        function sanitizePayload(obj) {
+            const clean = {};
+            Object.keys(obj).forEach(k => {
+                const v = obj[k];
+                if (v === undefined) {
+                    clean[k] = null;
+                } else if (Array.isArray(v)) {
+                    clean[k] = v.map(item => (item && typeof item === 'object' ? sanitizePayload(item) : (item === undefined ? null : item)));
+                } else if (v && typeof v === 'object') {
+                    clean[k] = sanitizePayload(v);
+                } else {
+                    clean[k] = v;
+                }
+            });
+            return clean;
+        }
+
+        // Normalize DD/MM/YYYY or YYYY-MM-DD to YYYY-MM-DD for <input type="date"> and storage
+        function normalizeDateToISO(input) {
+            if (!input) return '';
+            const s = String(input).trim();
+            if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+            const dmy = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+            if (dmy) {
+                const dd = dmy[1].padStart(2, '0');
+                const mm = dmy[2].padStart(2, '0');
+                const yyyy = dmy[3];
+                return `${yyyy}-${mm}-${dd}`;
+            }
+            return s;
+        }
+
+        // Ensure Firebase auth is ready before any Firestore write
+        async function ensureAuthReady() {
+            if (currentUser) return currentUser;
+            if (authReadyPromise) {
+                try {
+                    await authReadyPromise;
+                } catch {}
+            }
+            if (!currentUser && auth) {
+                try {
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+                    currentUser = auth.currentUser;
+                } catch (e) {
+                    console.warn('ensureAuthReady failed:', e);
+                }
+            }
+            return currentUser;
+        }
+
+        // Hybrid Write Helpers (Firestore first -> localStorage fallback on error/offline)
+        async function safeAdd(colName, rawData) {
+            const payload = sanitizePayload({ ...rawData, createdAt: rawData.createdAt || Date.now() });
+            try {
+                if (db) {
+                    await ensureAuthReady();
+                    if (currentUser) {
+                        const docRef = await addDoc(getColRef(colName), payload);
+                        setSyncBadge('cloud', 'Đã đồng bộ với đám mây');
+                        return { ok: true, mode: 'cloud', id: docRef.id };
+                    }
+                }
+                throw Object.assign(new Error('Chưa kết nối Firebase'), { code: 'unavailable' });
+            } catch (err) {
+                console.error(`addDoc(${colName}) error:`, err?.code, err?.message || err);
+                const localId = 'local_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+                state[colName].unshift({ id: localId, ...payload });
+                saveLocalState();
+                renderAll();
+                setSyncBadge('local', `Lỗi đám mây: ${err?.code || err?.message || 'offline'}`);
+                return { ok: true, mode: 'local', id: localId, error: err };
+            }
+        }
+
+        async function safeUpdate(colName, id, rawData) {
+            const payload = sanitizePayload(rawData);
+            try {
+                if (db && !String(id).startsWith('local_')) {
+                    await ensureAuthReady();
+                    if (currentUser) {
+                        await updateDoc(getDocRef(colName, id), payload);
+                        setSyncBadge('cloud', 'Đã đồng bộ với đám mây');
+                        return { ok: true, mode: 'cloud' };
+                    }
+                }
+                throw Object.assign(new Error('Chế độ lưu cục bộ'), { code: 'local-only' });
+            } catch (err) {
+                console.error(`updateDoc(${colName}/${id}) error:`, err?.code, err?.message || err);
+                const idx = state[colName].findIndex(x => x.id === id);
+                if (idx !== -1) {
+                    state[colName][idx] = { ...state[colName][idx], ...payload };
+                }
+                saveLocalState();
+                renderAll();
+                setSyncBadge('local', `Lỗi đám mây: ${err?.code || err?.message || 'offline'}`);
+                return { ok: true, mode: 'local', error: err };
+            }
+        }
+
+        async function safeDelete(colName, id) {
+            try {
+                if (db && !String(id).startsWith('local_')) {
+                    await ensureAuthReady();
+                    if (currentUser) {
+                        await deleteDoc(getDocRef(colName, id));
+                        setSyncBadge('cloud', 'Đã đồng bộ với đám mây');
+                        return { ok: true, mode: 'cloud' };
+                    }
+                }
+                throw Object.assign(new Error('Chế độ lưu cục bộ'), { code: 'local-only' });
+            } catch (err) {
+                console.error(`deleteDoc(${colName}/${id}) error:`, err?.code, err?.message || err);
+                state[colName] = state[colName].filter(x => x.id !== id);
+                saveLocalState();
+                renderAll();
+                setSyncBadge('local', `Lỗi đám mây: ${err?.code || err?.message || 'offline'}`);
+                return { ok: true, mode: 'local', error: err };
+            }
+        }
+
+        function getDefaultSeedData() {
+            const dSoon = new Date(); dSoon.setDate(dSoon.getDate() + 3);
+            const dSoonIso = dSoon.toISOString().split('T')[0];
+            const dPast = new Date(); dPast.setDate(dPast.getDate() - 2);
+            const dPastIso = dPast.toISOString().split('T')[0];
+            return {
+                announcements: [
+                    {
+                        id: 'seed_ann_1',
+                        title: 'Họp lớp cuối học kỳ 1',
+                        category: 'Hành chính',
+                        date: '2026-12-02',
+                        content: 'Toàn thể lớp 26CSH2 có mặt đúng giờ tại phòng F204 để tổng kết học kỳ 1, bình xét điểm rèn luyện và thống nhất kế hoạch ngoại khóa sắp tới. Bạn nào đọc được vui lòng bấm nút Hưởng ứng bên dưới!',
+                        pinned: true,
+                        acks: [],
+                        createdAt: Date.now()
+                    },
+                    {
+                        id: 'seed_ann_2',
+                        title: 'Lịch nộp báo cáo thực hành Sinh học phân tử',
+                        category: 'Học tập',
+                        date: '2026-12-18',
+                        content: 'Các nhóm thực hành nhớ kiểm tra lại số liệu điện di gel agarose và nộp file PDF trên LMS trước 23:59 ngày 22/12/2026.',
+                        pinned: false,
+                        acks: [],
+                        createdAt: Date.now() - 1000
+                    }
+                ],
+                tasks: [
+                    {
+                        id: 'seed_task_1',
+                        title: 'Nộp phiếu tự đánh giá điểm rèn luyện HK1',
+                        required: true,
+                        consequence: 'Trừ 10 điểm rèn luyện và không được xét học bổng khuyến khích học tập HK1.',
+                        deadline: dSoonIso,
+                        description: 'Điền đầy đủ minh chứng các hoạt động đã tham gia và gửi bản cứng cho lớp phó học tập.',
+                        completedBy: [],
+                        createdAt: Date.now()
+                    },
+                    {
+                        id: 'seed_task_2',
+                        title: 'Đăng ký áo đồng phục khoa Công nghệ Sinh học',
+                        required: false,
+                        consequence: '',
+                        deadline: '2026-12-30',
+                        description: 'Khuyến khích các bạn chưa có áo đăng ký để mặc trong ngày hội nghiên cứu khoa học.',
+                        completedBy: [],
+                        createdAt: Date.now() - 1000
+                    },
+                    {
+                        id: 'seed_task_3',
+                        title: 'Điền form khảo sát môn Hóa sinh',
+                        required: true,
+                        consequence: 'Lớp bị nhắc nhở chung trong buổi giao ban với cố vấn học tập.',
+                        deadline: dPastIso,
+                        description: 'Link khảo sát đã gửi trên nhóm Zalo lớp.',
+                        completedBy: [],
+                        createdAt: Date.now() - 2000
+                    }
+                ],
+                funds: [
+                    {
+                        id: 'seed_fund_1',
+                        date: '2026-11-10',
+                        title: 'Thu quỹ lớp đầu học kỳ (45 bạn x 100.000đ)',
+                        type: 'thu',
+                        amount: 4500000,
+                        person: 'Thủ quỹ Minh Anh',
+                        createdAt: Date.now()
+                    },
+                    {
+                        id: 'seed_fund_2',
+                        date: '2026-11-28',
+                        title: 'In tài liệu ôn tập & nước uống họp lớp',
+                        type: 'chi',
+                        amount: 650000,
+                        person: 'Lớp trưởng Hoàng Nam',
+                        createdAt: Date.now() - 1000
+                    }
+                ],
+                training: [
+                    {
+                        id: 'seed_tr_1',
+                        title: 'Tham gia Hội thảo Công nghệ Gene & CAR-T 2026',
+                        points: 5,
+                        type: 'cong',
+                        criteria: 'Mục 2 - Hoạt động học thuật & NCKH (check-in đủ 2 đầu giờ)',
+                        deadline: '2026-12-25',
+                        createdAt: Date.now()
+                    },
+                    {
+                        id: 'seed_tr_2',
+                        title: 'Vắng họp lớp không có lý do chính đáng',
+                        points: 5,
+                        type: 'tru',
+                        criteria: 'Mục 3 - Ý thức tham gia sinh hoạt tập thể',
+                        deadline: '',
+                        createdAt: Date.now() - 1000
+                    }
+                ],
+                rules: [
+                    {
+                        id: 'seed_rule_1',
+                        title: 'Tương tác trên bảng tin & nhóm lớp',
+                        category: 'Hành chính',
+                        content: 'Khi có thông báo gắn nhãn Ghim hoặc Bắt buộc, thành viên phải bấm nút Hưởng ứng (Đã đọc) trong vòng 24 giờ.',
+                        createdAt: Date.now()
+                    },
+                    {
+                        id: 'seed_rule_2',
+                        title: 'Quy định đóng quỹ lớp',
+                        category: 'Quỹ lớp',
+                        content: 'Quỹ lớp thu vào đầu mỗi học kỳ, công khai toàn bộ hóa đơn/chứng từ chi tiêu ngay trên mục Quỹ lớp.',
+                        createdAt: Date.now() - 1000
+                    }
+                ]
+            };
+        }
+
+        function showSaveFeedback(res, successMsg) {
+            if (res.mode === 'cloud') {
+                showToast(successMsg, 'success');
+            } else {
+                const reason = res.error?.code ? ` (${res.error.code})` : '';
+                showToast(`Đã lưu trên trình duyệt (chưa đồng bộ đám mây)${reason}`, 'info');
             }
         }
         function saveLocalIdentity(obj) {
@@ -480,6 +490,7 @@
             modalOverlay.classList.add('hidden');
             modalOverlay.classList.remove('flex');
             modalBody.innerHTML = '';
+            activeDraftKey = null;
         }
 
         document.getElementById('modal-close-btn').addEventListener('click', closeModal);
@@ -998,61 +1009,284 @@
 
         // ======================== CRUD FORM MODALS ========================
         function openAnnouncementForm(item = null) {
+            const draftKey = item ? `draft_ann_${item.id}` : 'draft_ann_new';
+            let draft = null;
+            try {
+                const raw = sessionStorage.getItem(draftKey);
+                if (raw) draft = JSON.parse(raw);
+            } catch {}
+
+            const initialTitle = draft?.title ?? item?.title ?? '';
+            const initialCat = draft?.category ?? item?.category ?? 'Hành chính';
+            const initialDate = normalizeDateToISO(draft?.date ?? item?.date ?? new Date().toISOString().split('T')[0]);
+            const initialContent = draft?.content ?? item?.content ?? '';
+            const initialPinned = draft?.pinned ?? !!item?.pinned;
+
+            activeDraftKey = draftKey;
+
             openModal(item ? 'Sửa thông báo' : 'Thêm thông báo mới', `
                 <form id="ann-form" class="space-y-3.5">
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">Tiêu đề *</label>
-                        <input id="ann-title" required value="${escapeHtml(item?.title || '')}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+                        <input id="ann-title" required value="${escapeHtml(initialTitle)}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#6b4c9a]/30 focus:border-[#6b4c9a]">
                     </div>
                     <div class="grid grid-cols-2 gap-3">
                         <div>
                             <label class="block text-xs font-bold text-slate-700 mb-1">Nhãn phân loại</label>
-                            <select id="ann-cat" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white">
-                                <option value="Hành chính" ${item?.category === 'Hành chính' ? 'selected' : ''}>Hành chính</option>
-                                <option value="Học tập" ${item?.category === 'Học tập' ? 'selected' : ''}>Học tập</option>
-                                <option value="Sự kiện" ${item?.category === 'Sự kiện' ? 'selected' : ''}>Sự kiện</option>
+                            <select id="ann-cat" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#6b4c9a]/30 focus:border-[#6b4c9a]">
+                                <option value="Hành chính" ${initialCat === 'Hành chính' ? 'selected' : ''}>Hành chính</option>
+                                <option value="Học tập" ${initialCat === 'Học tập' ? 'selected' : ''}>Học tập</option>
+                                <option value="Sự kiện" ${initialCat === 'Sự kiện' ? 'selected' : ''}>Sự kiện</option>
                             </select>
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-slate-700 mb-1">Ngày đăng</label>
-                            <input id="ann-date" type="date" value="${escapeHtml(item?.date || new Date().toISOString().split('T')[0])}" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm">
+                            <input id="ann-date" type="date" value="${escapeHtml(initialDate)}" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#6b4c9a]/30 focus:border-[#6b4c9a]">
                         </div>
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">Nội dung chi tiết *</label>
-                        <textarea id="ann-content" rows="4" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">${escapeHtml(item?.content || '')}</textarea>
+                        <textarea id="ann-content" rows="4" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#6b4c9a]/30 focus:border-[#6b4c9a]">${escapeHtml(initialContent)}</textarea>
                     </div>
                     <label class="flex items-center gap-2 text-sm font-semibold text-slate-700 cursor-pointer">
-                        <input id="ann-pinned" type="checkbox" ${item?.pinned ? 'checked' : ''} class="w-4 h-4 accent-[#6b4c9a]">
+                        <input id="ann-pinned" type="checkbox" ${initialPinned ? 'checked' : ''} class="w-4 h-4 accent-[#6b4c9a]">
                         Ghim thông báo này lên đầu
                     </label>
                     <div class="flex justify-end gap-2 pt-2">
-                        <button type="button" onclick="document.getElementById('modal-close-btn').click()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-600 cursor-pointer">Hủy</button>
-                        <button type="submit" class="px-5 py-2 rounded-xl text-sm font-bold bg-[#6b4c9a] text-white cursor-pointer">Lưu thông báo</button>
+                        <button type="button" id="ann-cancel-btn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-600 cursor-pointer">Hủy</button>
+                        <button type="submit" class="px-5 py-2 rounded-xl text-sm font-bold bg-[#6b4c9a] hover:bg-[#573b80] text-white cursor-pointer">Lưu thông báo</button>
                     </div>
                 </form>
             `);
+
+            const saveDraft = () => {
+                try {
+                    sessionStorage.setItem(draftKey, JSON.stringify({
+                        title: document.getElementById('ann-title').value,
+                        category: document.getElementById('ann-cat').value,
+                        date: document.getElementById('ann-date').value,
+                        content: document.getElementById('ann-content').value,
+                        pinned: document.getElementById('ann-pinned').checked
+                    }));
+                } catch {}
+            };
+
+            ['ann-title', 'ann-cat', 'ann-date', 'ann-content', 'ann-pinned'].forEach(fid => {
+                const el = document.getElementById(fid);
+                if (el) el.addEventListener('input', saveDraft);
+            });
+
+            document.getElementById('ann-cancel-btn').addEventListener('click', () => {
+                closeModal();
+            });
+
             document.getElementById('ann-form').addEventListener('submit', async (e) => {
                 e.preventDefault();
                 const payload = {
                     title: document.getElementById('ann-title').value.trim(),
-                    category: document.getElementById('ann-cat').value,
-                    date: document.getElementById('ann-date').value,
+                    category: document.getElementById('ann-cat').value || 'Hành chính',
+                    date: normalizeDateToISO(document.getElementById('ann-date').value) || new Date().toISOString().split('T')[0],
                     content: document.getElementById('ann-content').value.trim(),
-                    pinned: document.getElementById('ann-pinned').checked
+                    pinned: !!document.getElementById('ann-pinned').checked
                 };
-                try {
-                    if (item) {
-                        await updateDoc(getDocRef('announcements', item.id), payload);
-                        showToast('Đã cập nhật thông báo');
-                    } else {
-                        await addDoc(getColRef('announcements'), { ...payload, acks: [], createdAt: Date.now() });
-                        showToast('Đã đăng thông báo mới');
-                    }
-                    closeModal();
-                } catch (err) {
-                    showToast('Lỗi lưu dữ liệu', 'error');
+                if (!payload.title || !payload.content) {
+                    showToast('Vui lòng nhập đầy đủ Tiêu đề và Nội dung!', 'error');
+                    return;
                 }
+                const res = item
+                    ? await safeUpdate('announcements', item.id, payload)
+                    : await safeAdd('announcements', { ...payload, acks: [] });
+                try { sessionStorage.removeItem(draftKey); } catch {}
+                closeModal();
+                showSaveFeedback(res, item ? 'Đã cập nhật thông báo' : 'Đã đăng thông báo mới');
+            });
+        }
+
+        function openTaskForm(item = null) {
+            openModal(item ? 'Sửa việc cần làm' : 'Thêm việc cần làm', `
+                <form id="task-form" class="space-y-3.5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Tên công việc *</label>
+                        <input id="task-title" required value="${escapeHtml(item?.title || '')}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Mức độ</label>
+                            <select id="task-req" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white">
+                                <option value="true" ${item?.required !== false ? 'selected' : ''}>Bắt buộc</option>
+                                <option value="false" ${item?.required === false ? 'selected' : ''}>Không bắt buộc</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Hạn chót (Deadline)</label>
+                            <input id="task-deadline" type="date" value="${escapeHtml(normalizeDateToISO(item?.deadline || ''))}" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Nếu không làm sẽ bị gì (dành cho việc bắt buộc)</label>
+                        <input id="task-cons" value="${escapeHtml(item?.consequence || '')}" placeholder="VD: Trừ 5 điểm rèn luyện..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Mô tả thêm</label>
+                        <textarea id="task-desc" rows="2" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">${escapeHtml(item?.description || '')}</textarea>
+                    </div>
+                    <div class="flex justify-end gap-2 pt-2">
+                        <button type="button" onclick="document.getElementById('modal-close-btn').click()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-600 cursor-pointer">Hủy</button>
+                        <button type="submit" class="px-5 py-2 rounded-xl text-sm font-bold bg-[#6b4c9a] text-white cursor-pointer">Lưu việc</button>
+                    </div>
+                </form>
+            `);
+            document.getElementById('task-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const payload = {
+                    title: document.getElementById('task-title').value.trim(),
+                    required: document.getElementById('task-req').value === 'true',
+                    deadline: normalizeDateToISO(document.getElementById('task-deadline').value),
+                    consequence: document.getElementById('task-cons').value.trim(),
+                    description: document.getElementById('task-desc').value.trim()
+                };
+                const res = item
+                    ? await safeUpdate('tasks', item.id, payload)
+                    : await safeAdd('tasks', { ...payload, completedBy: [] });
+                closeModal();
+                showSaveFeedback(res, item ? 'Đã cập nhật việc cần làm' : 'Đã thêm việc cần làm');
+            });
+        }
+
+        function openFundForm() {
+            openModal('Thêm khoản thu / chi quỹ lớp', `
+                <form id="fund-form" class="space-y-3.5">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Loại giao dịch</label>
+                            <select id="fund-type" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white">
+                                <option value="thu">Thu vào</option>
+                                <option value="chi">Chi ra</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Ngày</label>
+                            <input id="fund-date" type="date" value="${new Date().toISOString().split('T')[0]}" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Nội dung *</label>
+                        <input id="fund-title" required placeholder="VD: Mua nước uống họp lớp..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Số tiền (VNĐ) *</label>
+                            <input id="fund-amount" type="number" min="0" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Người thực hiện</label>
+                            <input id="fund-person" placeholder="VD: Thủ quỹ" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+                        </div>
+                    </div>
+                    <div class="flex justify-end gap-2 pt-2">
+                        <button type="button" onclick="document.getElementById('modal-close-btn').click()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-600 cursor-pointer">Hủy</button>
+                        <button type="submit" class="px-5 py-2 rounded-xl text-sm font-bold bg-[#6b4c9a] text-white cursor-pointer">Lưu khoản này</button>
+                    </div>
+                </form>
+            `);
+            document.getElementById('fund-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const res = await safeAdd('funds', {
+                    type: document.getElementById('fund-type').value,
+                    date: normalizeDateToISO(document.getElementById('fund-date').value),
+                    title: document.getElementById('fund-title').value.trim(),
+                    amount: Number(document.getElementById('fund-amount').value) || 0,
+                    person: document.getElementById('fund-person').value.trim()
+                });
+                closeModal();
+                showSaveFeedback(res, 'Đã ghi nhận giao dịch quỹ lớp');
+            });
+        }
+
+        function openTrainingForm(item = null) {
+            openModal(item ? 'Sửa hoạt động rèn luyện' : 'Thêm hoạt động rèn luyện', `
+                <form id="tr-form" class="space-y-3.5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Tên hoạt động *</label>
+                        <input id="tr-title" required value="${escapeHtml(item?.title || '')}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+                    </div>
+                    <div class="grid grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Loại</label>
+                            <select id="tr-type" class="w-full px-2.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white">
+                                <option value="cong" ${item?.type !== 'tru' ? 'selected' : ''}>Cộng điểm</option>
+                                <option value="tru" ${item?.type === 'tru' ? 'selected' : ''}>Trừ điểm</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Số điểm</label>
+                            <input id="tr-points" type="number" min="1" value="${escapeHtml(item?.points || 5)}" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Hạn ĐK</label>
+                            <input id="tr-deadline" type="date" value="${escapeHtml(normalizeDateToISO(item?.deadline || ''))}" class="w-full px-2.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Tiêu chí / Ghi chú</label>
+                        <textarea id="tr-criteria" rows="2" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">${escapeHtml(item?.criteria || '')}</textarea>
+                    </div>
+                    <div class="flex justify-end gap-2 pt-2">
+                        <button type="button" onclick="document.getElementById('modal-close-btn').click()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-600 cursor-pointer">Hủy</button>
+                        <button type="submit" class="px-5 py-2 rounded-xl text-sm font-bold bg-[#6b4c9a] text-white cursor-pointer">Lưu</button>
+                    </div>
+                </form>
+            `);
+            document.getElementById('tr-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const payload = {
+                    title: document.getElementById('tr-title').value.trim(),
+                    type: document.getElementById('tr-type').value,
+                    points: Number(document.getElementById('tr-points').value) || 0,
+                    deadline: normalizeDateToISO(document.getElementById('tr-deadline').value),
+                    criteria: document.getElementById('tr-criteria').value.trim()
+                };
+                const res = item
+                    ? await safeUpdate('training', item.id, payload)
+                    : await safeAdd('training', payload);
+                closeModal();
+                showSaveFeedback(res, 'Đã lưu hoạt động rèn luyện');
+            });
+        }
+
+        function openRuleForm(item = null) {
+            openModal(item ? 'Sửa quy định' : 'Thêm quy định mới', `
+                <form id="rule-form" class="space-y-3.5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Tiêu đề quy định *</label>
+                        <input id="rule-title" required value="${escapeHtml(item?.title || '')}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Nhóm</label>
+                        <input id="rule-cat" value="${escapeHtml(item?.category || 'Chung')}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Nội dung chi tiết *</label>
+                        <textarea id="rule-content" rows="4" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">${escapeHtml(item?.content || '')}</textarea>
+                    </div>
+                    <div class="flex justify-end gap-2 pt-2">
+                        <button type="button" onclick="document.getElementById('modal-close-btn').click()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-600 cursor-pointer">Hủy</button>
+                        <button type="submit" class="px-5 py-2 rounded-xl text-sm font-bold bg-[#6b4c9a] text-white cursor-pointer">Lưu quy định</button>
+                    </div>
+                </form>
+            `);
+            document.getElementById('rule-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const payload = {
+                    title: document.getElementById('rule-title').value.trim(),
+                    category: document.getElementById('rule-cat').value.trim() || 'Chung',
+                    content: document.getElementById('rule-content').value.trim()
+                };
+                const res = item
+                    ? await safeUpdate('rules', item.id, payload)
+                    : await safeAdd('rules', payload);
+                closeModal();
+                showSaveFeedback(res, 'Đã lưu quy định');
             });
         }
 
@@ -1293,8 +1527,8 @@
                         mssv: memberIdentity.mssv || '',
                         time: new Date().toLocaleString('vi-VN')
                     });
-                    await updateDoc(getDocRef('announcements', id), { acks });
-                    showToast('Đã ghi nhận bạn đã đọc!');
+                    const res = await safeUpdate('announcements', id, { acks });
+                    showSaveFeedback(res, 'Đã ghi nhận bạn đã đọc!');
                 };
                 if (!memberIdentity || !memberIdentity.name) openIdentityModal(doAck);
                 else await doAck();
@@ -1314,10 +1548,16 @@
             }
             if (action === 'pin-ann') {
                 const item = state.announcements.find(x => x.id === id);
-                if (item) await updateDoc(getDocRef('announcements', id), { pinned: !item.pinned });
+                if (item) {
+                    const res = await safeUpdate('announcements', id, { pinned: !item.pinned });
+                    showSaveFeedback(res, item.pinned ? 'Đã bỏ ghim thông báo' : 'Đã ghim thông báo');
+                }
             }
             if (action === 'edit-ann') openAnnouncementForm(state.announcements.find(x => x.id === id));
-            if (action === 'del-ann') openConfirmModal('Bạn chắc chắn muốn xóa thông báo này?', () => deleteDoc(getDocRef('announcements', id)));
+            if (action === 'del-ann') openConfirmModal('Bạn chắc chắn muốn xóa thông báo này?', async () => {
+                const res = await safeDelete('announcements', id);
+                showSaveFeedback(res, 'Đã xóa thông báo');
+            });
 
             // --- TASK ACTIONS ---
             if (action === 'toggle-task-done') {
@@ -1326,38 +1566,63 @@
                 const doToggle = async () => {
                     const key = getMemberKey();
                     let arr = Array.isArray(task.completedBy) ? [...task.completedBy] : [];
+                    let doneNow = false;
                     if (arr.includes(key)) {
                         arr = arr.filter(k => k !== key);
-                        showToast('Đã bỏ đánh dấu hoàn thành', 'info');
                     } else {
                         arr.push(key);
-                        showToast('Tuyệt vời! Đã hoàn thành');
+                        doneNow = true;
                     }
-                    await updateDoc(getDocRef('tasks', id), { completedBy: arr });
+                    const res = await safeUpdate('tasks', id, { completedBy: arr });
+                    showSaveFeedback(res, doneNow ? 'Tuyệt vời! Đã hoàn thành' : 'Đã bỏ đánh dấu hoàn thành');
                 };
                 if (!memberIdentity || !memberIdentity.name) openIdentityModal(doToggle);
                 else await doToggle();
             }
             if (action === 'edit-task') openTaskForm(state.tasks.find(x => x.id === id));
-            if (action === 'del-task') openConfirmModal('Bạn chắc chắn muốn xóa việc cần làm này?', () => deleteDoc(getDocRef('tasks', id)));
+            if (action === 'del-task') openConfirmModal('Bạn chắc chắn muốn xóa việc cần làm này?', async () => {
+                const res = await safeDelete('tasks', id);
+                showSaveFeedback(res, 'Đã xóa việc cần làm');
+            });
 
             // --- FUND ACTIONS ---
-            if (action === 'del-fund') openConfirmModal('Xóa khoản thu/chi này khỏi quỹ lớp?', () => deleteDoc(getDocRef('funds', id)));
+            if (action === 'del-fund') openConfirmModal('Xóa khoản thu/chi này khỏi quỹ lớp?', async () => {
+                const res = await safeDelete('funds', id);
+                showSaveFeedback(res, 'Đã xóa giao dịch quỹ lớp');
+            });
 
             // --- TRAINING ACTIONS ---
             if (action === 'edit-training') openTrainingForm(state.training.find(x => x.id === id));
-            if (action === 'del-training') openConfirmModal('Xóa hoạt động rèn luyện này?', () => deleteDoc(getDocRef('training', id)));
+            if (action === 'del-training') openConfirmModal('Xóa hoạt động rèn luyện này?', async () => {
+                const res = await safeDelete('training', id);
+                showSaveFeedback(res, 'Đã xóa hoạt động rèn luyện');
+            });
 
             // --- RULE ACTIONS ---
             if (action === 'edit-rule') openRuleForm(state.rules.find(x => x.id === id));
-            if (action === 'del-rule') openConfirmModal('Xóa quy định này?', () => deleteDoc(getDocRef('rules', id)));
+            if (action === 'del-rule') openConfirmModal('Xóa quy định này?', async () => {
+                const res = await safeDelete('rules', id);
+                showSaveFeedback(res, 'Đã xóa quy định');
+            });
         });
 
         // ======================== BOOTSTRAP & REAL-TIME LISTENERS ========================
+        function activateLocalFallback(reason = '') {
+            const hasLocal = loadLocalState();
+            if (!hasLocal) {
+                state = getDefaultSeedData();
+                saveLocalState();
+            }
+            setSyncBadge('local', reason || 'Đang dùng bộ nhớ trình duyệt');
+            document.getElementById('loading-indicator').classList.add('hidden');
+            switchTab(currentTab);
+            renderAll();
+        }
+
         async function initApp() {
             updateIdentityUI();
             if (!firebaseConfig) {
-                document.getElementById('loading-indicator').innerHTML = `<span class="text-rose-600">Chưa có cấu hình Firebase.</span>`;
+                activateLocalFallback('Chưa có cấu hình Firebase');
                 return;
             }
 
@@ -1367,13 +1632,20 @@
                 db = getFirestore(app);
 
                 // Auth FIRST before any Firestore query
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
+                authReadyPromise = (async () => {
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+                    currentUser = auth.currentUser;
+                })();
+                await authReadyPromise;
+
+                if (!currentUser) {
+                    activateLocalFallback('Không xác thực được Firebase');
+                    return;
                 }
-                currentUser = auth.currentUser;
-                if (!currentUser) return;
 
                 // Seed initial realistic data if database is blank
                 await seedInitialDataIfEmpty();
@@ -1387,22 +1659,24 @@
                         getColRef(name),
                         (snapshot) => {
                             state[name] = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                            saveLocalState();
                             loadedCount++;
                             if (loadedCount >= collections.length) {
                                 document.getElementById('loading-indicator').classList.add('hidden');
+                                setSyncBadge('cloud', 'Đồng bộ thời gian thực với đám mây');
                                 switchTab(currentTab);
                             }
                             renderAll();
                         },
                         (error) => {
                             console.error(`Snapshot error (${name}):`, error);
-                            showToast(`Không thể tải dữ liệu ${name}`, 'error');
+                            activateLocalFallback(`Lỗi đọc đám mây: ${error?.code || error?.message}`);
                         }
                     );
                 });
             } catch (err) {
                 console.error('Init error:', err);
-                document.getElementById('loading-indicator').innerHTML = `<span class="text-rose-600">Lỗi kết nối: ${escapeHtml(err.message)}</span>`;
+                activateLocalFallback(`Lỗi kết nối: ${err?.code || err?.message}`);
             }
         }
 
